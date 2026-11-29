@@ -1,0 +1,174 @@
+name: Refine memory nebula once
+
+on:
+  push:
+    paths:
+      - ".github/workflows/refine-memory-nebula.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Replace spiral memory positions with organic nebula clusters
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("index.html")
+          html = path.read_text(encoding="utf-8")
+
+          point_fn = r"""function galaxyPointFor(item){
+            // Stable, irregular 2D nebula clusters. Each memory keeps its own deterministic position.
+            const key=String(item.id||item.title||item.created||'memory');
+            const rand=galaxyRand(Math.floor(galaxyHash(key+'|nebula-position')*4294967295));
+            const normal=()=>{const u=Math.max(.00001,rand()),v=rand();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+            const clusters=[
+              [.27,.39,.085,.105], [.39,.31,.105,.085], [.52,.40,.115,.105],
+              [.66,.51,.105,.13], [.57,.67,.12,.095], [.36,.67,.09,.10],
+              [.76,.35,.07,.085]
+            ];
+            const choice=rand();
+            let cx,cy,sx,sy;
+            if(choice<.68){
+              const c=clusters[Math.floor(rand()*clusters.length)];
+              [cx,cy,sx,sy]=c;
+            }else if(choice<.91){
+              cx=.49;cy=.50;sx=.205;sy=.235;
+            }else{
+              cx=.50;cy=.50;sx=.31;sy=.34;
+            }
+            // Box-Muller samples create soft clumps rather than arcs, rings, or spiral tracks.
+            const x=cx+normal()*sx*.62;
+            const y=cy+normal()*sy*.62;
+            return{x:Math.max(.035,Math.min(.965,x)),y:Math.max(.045,Math.min(.955,y))}
+          }
+          """
+
+          html, n = re.subn(
+              r"function galaxyPointFor\(item\)\{.*?\}\s*(?=function galaxyRand\(seed\))",
+              point_fn + "\n ",
+              html,
+              count=1,
+              flags=re.S,
+          )
+          if n != 1:
+              raise SystemExit("Could not safely locate the old memory-star placement function.")
+
+          nebula_fn = r"""function drawGalaxyNebula(ctx,w,h){
+            // Cached volumetric cloud texture; no hard ribbons, visible wire meshes or spiral outlines.
+            const cached=drawGalaxyNebula._cache;
+            if(!cached||cached.w!==w||cached.h!==h){
+              const tw=150,th=220;
+              const tex=document.createElement('canvas');tex.width=tw;tex.height=th;
+              const g=tex.getContext('2d');
+              const rand=galaxyRand(817263+Math.round(w)*13+Math.round(h)*29);
+              const makeNoise=(cols,rows)=>{
+                const values=Array.from({length:rows},()=>Array.from({length:cols},()=>rand()));
+                return(x,y)=>{
+                  const px=x*(cols-1),py=y*(rows-1),ix=Math.floor(px),iy=Math.floor(py);
+                  const fx=px-ix,fy=py-iy,sm=t=>t*t*(3-2*t);
+                  const a=values[iy][ix],b=values[iy][Math.min(cols-1,ix+1)];
+                  const c=values[Math.min(rows-1,iy+1)][ix],d=values[Math.min(rows-1,iy+1)][Math.min(cols-1,ix+1)];
+                  const u=sm(fx),v=sm(fy);
+                  return (a*(1-u)+b*u)*(1-v)+(c*(1-u)+d*u)*v;
+                };
+              };
+              const n1=makeNoise(5,8),n2=makeNoise(11,18),n3=makeNoise(25,34);
+              const image=g.createImageData(tw,th);
+              const blobs=[
+                [.29,.38,.24,.18,1.0], [.45,.48,.28,.20,.88],
+                [.65,.58,.22,.21,.85], [.42,.70,.19,.15,.72],
+                [.72,.34,.15,.14,.55], [.23,.63,.16,.18,.52]
+              ];
+              for(let y=0;y<th;y++)for(let x=0;x<tw;x++){
+                const nx=x/(tw-1),ny=y/(th-1);
+                let density=0;
+                for(const [cx,cy,rx,ry,strength] of blobs){
+                  const dx=(nx-cx)/rx,dy=(ny-cy)/ry;
+                  density+=strength*Math.exp(-1.55*(dx*dx+dy*dy));
+                }
+                const turbulence=(n1(nx,ny)*.48+n2(nx,ny)*.34+n3(nx,ny)*.18)-.48;
+                density=Math.max(0,density*(.78+turbulence*.72)-.11);
+                // Dark, diffuse dust pockets create depth without drawing visible lines.
+                const dustA=Math.exp(-(((nx-.53)/.17)**2+((ny-.53)/.09)**2)*2.1);
+                const dustB=Math.exp(-(((nx-.29)/.09)**2+((ny-.68)/.13)**2)*2.0);
+                density=Math.max(0,density-dustA*.24-dustB*.10);
+                const alpha=Math.min(92,Math.max(0,(density-.035)*74));
+                const warm=Math.max(0,1-Math.abs(nx-.67)*2.7)*Math.max(0,1-Math.abs(ny-.53)*1.8);
+                const i=(y*tw+x)*4;
+                image.data[i]=Math.round(65+30*warm+15*n2(nx,ny));
+                image.data[i+1]=Math.round(92+20*warm+26*n1(nx,ny));
+                image.data[i+2]=Math.round(133+23*warm+35*n3(nx,ny));
+                image.data[i+3]=Math.round(alpha);
+              }
+              g.putImageData(image,0,0);
+              drawGalaxyNebula._cache={w,h,canvas:tex};
+            }
+            const now=performance.now()/1000;
+            ctx.save();
+            ctx.globalAlpha=.92+.08*Math.sin(now*.19);
+            ctx.imageSmoothingEnabled=true;
+            ctx.filter='blur(13px)';
+            ctx.drawImage(drawGalaxyNebula._cache.canvas,-w*.025,-h*.02,w*1.05,h*1.04);
+            ctx.filter='none';
+            // A few soft, diffuse halos reinforce the gas volume, not a geometric spiral.
+            ctx.globalCompositeOperation='screen';
+            const halos=[
+              [.31,.39,.31,.24,'100,139,183',.075],
+              [.53,.51,.34,.25,'91,139,160',.065],
+              [.69,.61,.25,.24,'123,112,157',.060],
+              [.39,.72,.23,.17,'159,144,153',.045]
+            ];
+            for(const [x,y,rx,ry,color,alpha] of halos){
+              ctx.save();ctx.translate(w*x,h*y);ctx.scale(w*rx,h*ry);
+              const grad=ctx.createRadialGradient(0,0,0,0,0,1);
+              grad.addColorStop(0,'rgba('+color+','+alpha+')');
+              grad.addColorStop(.48,'rgba('+color+','+(alpha*.46)+')');
+              grad.addColorStop(1,'rgba('+color+',0)');
+              ctx.fillStyle=grad;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill();ctx.restore();
+            }
+            ctx.restore();
+          }
+          """
+
+          html, n = re.subn(
+              r"function drawGalaxyNebula\(ctx,w,h\)\{.*?\}\s*(?=function drawGalaxySpark\()",
+              nebula_fn + "\n ",
+              html,
+              count=1,
+              flags=re.S,
+          )
+          if n != 1:
+              raise SystemExit("Could not safely locate the old nebula renderer.")
+
+          # Remove decorative favorite-to-favorite connector lines. Stars stay independently clickable.
+          html, n = re.subn(
+              r"const featured=points\.filter\(p=>p\.m\.favorite\)\.slice\(0,16\);.*?ctx\.restore\(\);\s*galaxyHitTargets=\[\];",
+              "galaxyHitTargets=[];",
+              html,
+              count=1,
+              flags=re.S,
+          )
+          if n != 1:
+              raise SystemExit("Could not safely locate the decorative constellation connector block.")
+
+          if "function galaxyPointFor(item)" not in html or "function drawGalaxyNebula(ctx,w,h)" not in html:
+              raise SystemExit("Post-patch validation failed.")
+          path.write_text(html,encoding="utf-8")
+          print("Updated memory point distribution, cached volumetric nebula, and removed favorite connector lines.")
+          PY
+      - name: Commit patched page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Replace spiral memory stars with organic nebula clusters"
+          git push
