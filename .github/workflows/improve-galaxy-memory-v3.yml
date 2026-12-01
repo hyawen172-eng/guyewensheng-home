@@ -1,0 +1,158 @@
+name: Improve galaxy cloud texture and star distribution
+
+on:
+  push:
+    paths:
+      - ".github/workflows/improve-galaxy-memory-v3.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  improve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Fix edge clamping and enrich Milky Way cloud
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("index.html")
+          html = path.read_text(encoding="utf-8")
+
+          point_fn = r"""function galaxyPointFor(item){
+            // A broad diagonal galactic disk. Rejection sampling prevents stars
+            // from being clamped into artificial vertical columns at the edges.
+            const key=String(item.id||item.title||item.created||'memory');
+            const rand=galaxyRand(Math.floor(galaxyHash(key+'|milky-way-v3')*4294967295));
+            const normal=()=>{const u=Math.max(.00001,rand()),v=rand();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+            const angle=-.43,cs=Math.cos(angle),sn=Math.sin(angle);
+            const knots=[-.58,-.31,-.02,.28,.55];
+            for(let attempt=0;attempt<24;attempt++){
+              const mode=rand();
+              let major,minor;
+              if(mode<.70){
+                major=normal()*.35;
+                minor=normal()*.145;
+              }else if(mode<.92){
+                const centre=knots[Math.floor(rand()*knots.length)];
+                major=centre+normal()*.105;
+                minor=normal()*.105;
+              }else{
+                const theta=rand()*Math.PI*2,rad=Math.sqrt(rand());
+                major=Math.cos(theta)*rad*.43;
+                minor=Math.sin(theta)*rad*.21;
+              }
+              const x=.5+major*cs-minor*sn;
+              const y=.53+major*sn+minor*cs;
+              if(x>.045&&x<.955&&y>.045&&y<.955)return{x,y};
+            }
+            // Safe interior fallback; never clamp rejected points to a border.
+            return{x:.5+(rand()-.5)*.22,y:.53+(rand()-.5)*.22}
+          }
+          """
+          html, n = re.subn(
+              r"function galaxyPointFor\(item\)\{.*?\}\s*(?=function galaxyRand\(seed\))",
+              point_fn + "\n ",
+              html, count=1, flags=re.S
+          )
+          if n != 1:
+              raise SystemExit("Cannot safely locate memory star placement function.")
+
+          nebula_fn = r"""function drawGalaxyNebula(ctx,w,h){
+            // A visibly luminous, wide Milky Way cloud with layered fractal gas and subtle dust.
+            const cached=drawGalaxyNebula._cache;
+            if(!cached||cached.w!==w||cached.h!==h){
+              const tw=220,th=360;
+              const tex=document.createElement('canvas');tex.width=tw;tex.height=th;
+              const g=tex.getContext('2d');
+              const rand=galaxyRand(381729+Math.round(w)*19+Math.round(h)*41);
+              const noise=(cols,rows)=>{
+                const grid=Array.from({length:rows},()=>Array.from({length:cols},()=>rand()));
+                return(x,y)=>{
+                  const px=x*(cols-1),py=y*(rows-1),ix=Math.floor(px),iy=Math.floor(py);
+                  const fx=px-ix,fy=py-iy,smooth=t=>t*t*(3-2*t),u=smooth(fx),v=smooth(fy);
+                  const a=grid[iy][ix],b=grid[iy][Math.min(cols-1,ix+1)];
+                  const c=grid[Math.min(rows-1,iy+1)][ix],d=grid[Math.min(rows-1,iy+1)][Math.min(cols-1,ix+1)];
+                  return (a*(1-u)+b*u)*(1-v)+(c*(1-u)+d*u)*v;
+                };
+              };
+              const n1=noise(5,9),n2=noise(11,19),n3=noise(24,40),n4=noise(48,72);
+              const bandY=x=>.76-.45*x+Math.sin(x*6.4+.55)*.035+Math.sin(x*15.8)*.013;
+              const img=g.createImageData(tw,th);
+              for(let y=0;y<th;y++)for(let x=0;x<tw;x++){
+                const nx=x/(tw-1),ny=y/(th-1);
+                const off=ny-bandY(nx);
+                const envelope=Math.exp(-Math.pow(off/.285,2));
+                const turbulence=(n1(nx,ny)-.5)*.46+(n2(nx,ny)-.5)*.42+(n3(nx,ny)-.5)*.40+(n4(nx,ny)-.5)*.34;
+                const knots=.12*Math.exp(-(((nx-.30)/.13)**2+((ny-.62)/.12)**2)*1.5)
+                           +.17*Math.exp(-(((nx-.62)/.18)**2+((ny-.45)/.13)**2)*1.3)
+                           +.13*Math.exp(-(((nx-.79)/.12)**2+((ny-.32)/.10)**2)*1.4);
+                // Irregular dark dust troughs, feathered so they never look like drawn lines.
+                const laneY=bandY(nx)+.025*Math.sin(nx*13)+.012*Math.sin(nx*29);
+                const dust=.17*Math.exp(-Math.pow((ny-laneY)/.034,2))
+                          +.08*Math.exp(-(((nx-.36)/.10)**2+((ny-.57)/.15)**2)*1.7);
+                let density=Math.max(0,envelope*(.76+turbulence+knots)-.075-dust);
+                const alpha=Math.min(168,Math.max(0,density*192));
+                const warm=Math.max(0,1-Math.abs(nx-.66)*2.1)*Math.max(0,1-Math.abs(off)/.31);
+                const cool=Math.max(0,1-Math.abs(nx-.28)*2.3);
+                const i=(y*tw+x)*4;
+                img.data[i]=Math.round(42+warm*42+cool*7+n3(nx,ny)*17);
+                img.data[i+1]=Math.round(64+warm*32+cool*19+n2(nx,ny)*22);
+                img.data[i+2]=Math.round(111+warm*38+cool*32+n1(nx,ny)*27);
+                img.data[i+3]=Math.round(alpha);
+              }
+              g.putImageData(img,0,0);
+              drawGalaxyNebula._cache={w,h,canvas:tex};
+            }
+            const t=performance.now()/1000;
+            ctx.save();
+            ctx.globalAlpha=.96+.04*Math.sin(t*.16);
+            ctx.globalCompositeOperation='screen';
+            ctx.imageSmoothingEnabled=true;
+            ctx.filter='blur(8px)';
+            ctx.drawImage(drawGalaxyNebula._cache.canvas,-w*.035,-h*.02,w*1.07,h*1.04);
+            ctx.filter='none';
+            // Gentle overlapping glow clouds add real gas volume around the central lane.
+            const glows=[
+              [.17,.69,.35,.21,'71,111,161',.105],
+              [.38,.58,.36,.23,'86,133,176',.135],
+              [.61,.46,.34,.22,'111,124,174',.125],
+              [.82,.35,.25,.18,'163,143,163',.090],
+              [.55,.72,.25,.15,'75,129,151',.065]
+            ];
+            for(const [x,y,rx,ry,color,a] of glows){
+              ctx.save();ctx.translate(w*x,h*y);ctx.scale(w*rx,h*ry);
+              const grad=ctx.createRadialGradient(0,0,0,0,0,1);
+              grad.addColorStop(0,'rgba('+color+','+a+')');
+              grad.addColorStop(.36,'rgba('+color+','+(a*.52)+')');
+              grad.addColorStop(1,'rgba('+color+',0)');
+              ctx.fillStyle=grad;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill();ctx.restore();
+            }
+            ctx.restore();
+          }
+          """
+          html, n = re.subn(
+              r"function drawGalaxyNebula\(ctx,w,h\)\{.*?\}\s*(?=function drawGalaxySpark\()",
+              nebula_fn + "\n ",
+              html, count=1, flags=re.S
+          )
+          if n != 1:
+              raise SystemExit("Cannot safely locate nebula renderer.")
+
+          if "milky-way-v3" not in html or "const alpha=Math.min(168" not in html or "x>.045&&x<.955" not in html:
+              raise SystemExit("Post-patch verification failed.")
+          path.write_text(html,encoding="utf-8")
+          print("Milky Way v3 written: no edge clamping, brighter fractal nebula and dust depth.")
+          PY
+      - name: Commit updated memory galaxy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Give memory star map a brighter Milky Way appearance"
+          git push
