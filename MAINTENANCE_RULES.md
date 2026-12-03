@@ -7,7 +7,7 @@
 - 双方资料卡：gyw_chatProfile，包括双方 ID、昵称、签名、头像
 - 记忆与关系：gyw_memories、gyw_memoryLinks
 - 日记、心情、摆件和相册数据及照片 IndexedDB
-- 网易云登录凭证：gyw_netease_cookie_remember_v1
+- 网易云登录凭证主键与本机备份键：gyw_netease_cookie_remember_v1、gyw_netease_cookie_backup_v1
 - 网易云接口地址：gyw_netease_api_base_v1
 - 一起听自定义背景：gyw_together_visuals_v1
 - 用户自行设置的聊天 API 地址、模型与密钥
