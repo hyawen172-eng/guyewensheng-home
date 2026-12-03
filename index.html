@@ -688,9 +688,10 @@ body.chat-immersive #view-chat .chat-composer{order:4!important}
 /* v29 immersive NetEase-inspired player surface */
 .together-panel{position:fixed!important;inset:0!important;z-index:10020!important;background:#070c13!important;backdrop-filter:none!important;display:block!important;overflow:hidden}
 .together-player-screen{position:absolute;inset:0;overflow:hidden;background:#07101a;color:#edf3f9}
-.player-art-background{position:absolute;inset:-8%;background:radial-gradient(circle at 50% 35%,#23384b,#0b1420 48%,#050a10) center/cover no-repeat;filter:blur(30px) brightness(.43) saturate(.86);transform:scale(1.12);transition:background-image .5s ease;opacity:.95}
-.player-art-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,9,15,.3),rgba(4,9,15,.17) 35%,rgba(4,9,15,.65) 72%,#060b11 100%)}
-.player-main{position:relative;z-index:1;width:min(100%,560px);height:100%;height:100dvh;margin:auto;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 12px) 22px calc(env(safe-area-inset-bottom) + 16px);display:flex;flex-direction:column;scrollbar-width:none}
+.player-art-background{position:absolute;inset:-8%;z-index:0;background:radial-gradient(circle at 50% 35%,#23384b,#0b1420 48%,#050a10) center/cover no-repeat;filter:blur(30px) brightness(.38) saturate(.9);transform:scale(1.12);transition:background-image .5s ease;opacity:.95;pointer-events:none}
+.player-art-original{position:absolute;inset:0;z-index:1;background-position:center;background-repeat:no-repeat;background-size:contain;opacity:.94;filter:none;pointer-events:none}
+.player-art-shade{position:absolute;z-index:2;inset:0;background:linear-gradient(180deg,rgba(4,9,15,.18),rgba(4,9,15,.10) 34%,rgba(4,9,15,.30) 62%,rgba(4,9,15,.68) 100%)}
+.player-main{position:relative;z-index:3;width:min(100%,560px);height:100%;height:100dvh;margin:auto;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 12px) 22px calc(env(safe-area-inset-bottom) + 16px);display:flex;flex-direction:column;scrollbar-width:none}
 .player-main::-webkit-scrollbar{display:none}
 .player-topbar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:48px;text-align:center;background:transparent!important;position:relative!important;padding:0!important;z-index:1}
 .player-topbar div{display:grid;gap:3px}.player-topbar small{font-size:8px;letter-spacing:.2em;color:#c2d0dd;text-transform:uppercase}.player-topbar strong{font-size:14px;font-weight:500;letter-spacing:.12em}
@@ -1021,6 +1022,7 @@ body.chat-immersive #view-chat .chat-composer{order:4!important}
  const isoToday=()=>`${dateNow.getFullYear()}-${pad(dateNow.getMonth()+1)}-${pad(dateNow.getDate())}`;
  const formatDate=(d,sep=' / ')=>{const x=new Date(d+'T00:00:00');return `${x.getFullYear()}${sep}${pad(x.getMonth()+1)}${sep}${pad(x.getDate())}`};
  const formatTime=ts=>{const d=new Date(ts);return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}  ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+ // MAINTENANCE INVARIANT: UI-only patches must not reset, rename, overwrite, migrate, or delete user data unless explicitly requested. Protected: chats, activeChatId, chatProfile IDs/signatures/avatars, memories, memoryLinks, diaries, moods, photo IndexedDB, gyw_netease_cookie_remember_v1, gyw_netease_api_base_v1, and gyw_together_visuals_v1. Only edit the requested feature area.
  const store={get(k,fallback){try{const v=localStorage.getItem('gyw_'+k);return v===null?fallback:JSON.parse(v)}catch{return fallback}},set(k,v){try{localStorage.setItem('gyw_'+k,JSON.stringify(v));return true}catch{toast('本地空间不足，部分内容未能保存');return false}}};
  let diaries=store.get('diaries',[]), moods=store.get('moods',[]), keepsakes=store.get('keepsakes',[]), settings=store.get('settings',{moon:true,stars:true,lamp:true,plant:true});
  let moodPrefs=store.get('moodPrefs',{reminderEnabled:false,reminderTime:'21:30',lastReminderDate:''}); if(!moodPrefs||typeof moodPrefs!=='object')moodPrefs={reminderEnabled:false,reminderTime:'21:30',lastReminderDate:''}; let diarySchedule=store.get('diarySchedule',{enabled:false,time:'22:30',lastAutoDate:'',lastRunAt:0}); if(!diarySchedule||typeof diarySchedule!=='object')diarySchedule={enabled:false,time:'22:30',lastAutoDate:'',lastRunAt:0};
@@ -1064,7 +1066,7 @@ body.chat-immersive #view-chat .chat-composer{order:4!important}
   const a=chatProfile.assistant,u=chatProfile.user;
   const panel=document.createElement('div');panel.className='together-panel';
   panel.innerHTML=`<div class="together-player-screen">
-   <div class="player-art-background" id="togetherArtBackground"></div><div class="player-art-shade"></div>
+   <div class="player-art-background" id="togetherArtBackground"></div><div class="player-art-original" id="togetherArtOriginal" aria-hidden="true"></div><div class="player-art-shade"></div>
    <section class="player-main">
     <header class="player-topbar"><button class="player-back" id="togetherClose" aria-label="返回">‹</button><div><small>SHARED LISTENING · TOGETHER</small><strong>一起听</strong></div><button class="player-more" id="openLibraryDrawer" aria-label="打开歌单">☷</button></header>
     <div class="player-couple-row"><div class="player-person"><div class="together-mini player-avatar-circle">${profileAvatarHTML(u,'YW')}</div><span>雅雯</span></div><div class="player-couple-mark">♡ <i>·</i> ♫</div><div class="player-person"><div class="together-mini player-avatar-circle">${profileAvatarHTML(a,'GSY')}</div><span>顾时夜</span></div></div>
@@ -1088,15 +1090,15 @@ body.chat-immersive #view-chat .chat-composer{order:4!important}
 ;
   document.body.appendChild(panel);
   // Custom together-listening background: stored as a Blob in IndexedDB, never in chat/memory storage.
-  const bgInput=panel.querySelector('#playerCustomBgInput'),bgPick=panel.querySelector('#playerCustomBgBtn'),bgReset=panel.querySelector('#playerResetBgBtn'),bgLayer=panel.querySelector('#togetherArtBackground');
+  const bgInput=panel.querySelector('#playerCustomBgInput'),bgPick=panel.querySelector('#playerCustomBgBtn'),bgReset=panel.querySelector('#playerResetBgBtn'),bgLayer=panel.querySelector('#togetherArtBackground'),bgSharpLayer=panel.querySelector('#togetherArtOriginal');
   const bgDbOpen=()=>new Promise((resolve,reject)=>{const req=indexedDB.open('gyw_together_visuals_v1',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('assets'))req.result.createObjectStore('assets')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
   const bgDbGet=async()=>{const db=await bgDbOpen();return new Promise((resolve,reject)=>{const tx=db.transaction('assets','readonly'),req=tx.objectStore('assets').get('custom-background');req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close()})};
   const bgDbPut=async blob=>{const db=await bgDbOpen();return new Promise((resolve,reject)=>{const tx=db.transaction('assets','readwrite');tx.objectStore('assets').put(blob,'custom-background');tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})};
   let customBgObjectUrl='';
-  const applyCustomBg=blob=>{if(customBgObjectUrl)URL.revokeObjectURL(customBgObjectUrl);customBgObjectUrl=URL.createObjectURL(blob);bgLayer.style.backgroundImage=`url("${customBgObjectUrl}")`;bgLayer.style.backgroundPosition='center';bgLayer.style.backgroundSize='cover';bgReset.hidden=false};
+  const applyCustomBg=blob=>{if(customBgObjectUrl)URL.revokeObjectURL(customBgObjectUrl);customBgObjectUrl=URL.createObjectURL(blob);const image='url("'+customBgObjectUrl+'")';bgLayer.style.backgroundImage=image;bgLayer.style.backgroundPosition='center';bgLayer.style.backgroundSize='cover';bgSharpLayer.style.backgroundImage=image;bgSharpLayer.style.backgroundPosition='center';bgSharpLayer.style.backgroundSize='contain';bgReset.hidden=false};
   bgPick.addEventListener('click',()=>bgInput.click());
   bgInput.addEventListener('change',async()=>{const file=bgInput.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){toast('请选择图片文件');bgInput.value='';return}if(file.size>12*1024*1024){toast('图片请控制在 12 MB 以内');bgInput.value='';return}try{await bgDbPut(file);applyCustomBg(file);toast('一起听背景已保存到这台设备')}catch(err){toast('保存背景失败：'+(err.message||'设备存储不可用'))}finally{bgInput.value=''}});
-  bgReset.addEventListener('click',async()=>{try{const db=await bgDbOpen();await new Promise((resolve,reject)=>{const tx=db.transaction('assets','readwrite');tx.objectStore('assets').delete('custom-background');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();if(customBgObjectUrl)URL.revokeObjectURL(customBgObjectUrl);customBgObjectUrl='';bgLayer.style.backgroundImage='';bgReset.hidden=true;toast('已恢复默认背景')}catch(err){toast('恢复失败：'+(err.message||'存储不可用'))}});
+  bgReset.addEventListener('click',async()=>{try{const db=await bgDbOpen();await new Promise((resolve,reject)=>{const tx=db.transaction('assets','readwrite');tx.objectStore('assets').delete('custom-background');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();if(customBgObjectUrl)URL.revokeObjectURL(customBgObjectUrl);customBgObjectUrl='';bgLayer.style.backgroundImage='';bgSharpLayer.style.backgroundImage='';if(neteaseCurrentSong){const cover=imageSafe(neteaseCurrentSong.al?.picUrl||neteaseCurrentSong.album?.picUrl||'');if(cover){const image='url("'+cover+'")';bgLayer.style.backgroundImage=image;bgSharpLayer.style.backgroundImage=image}}bgReset.hidden=true;toast('已恢复默认背景')}catch(err){toast('恢复失败：'+(err.message||'存储不可用'))}});
   bgDbGet().then(blob=>{if(blob instanceof Blob)applyCustomBg(blob)}).catch(()=>{});
   const close=()=>{if(customBgObjectUrl)URL.revokeObjectURL(customBgObjectUrl);if(qrPollTimer)clearInterval(qrPollTimer);panel.querySelector('#togetherAudio')?.pause();panel.remove();document.removeEventListener('keydown',escapeTogether)};const escapeTogether=e=>{if(e.key==='Escape'){const lyric=panel.querySelector('#neteaseNowPlaying');if(lyric&&!lyric.hidden&&lyric.classList.contains('lyrics-fullscreen')){lyric.classList.remove('lyrics-fullscreen');lyric.hidden=true}else close()}};document.addEventListener('keydown',escapeTogether);panel.querySelector('#togetherClose').onclick=close;panel.addEventListener('click',e=>{if(e.target===panel)close()});
   let qrPollTimer=null;
@@ -1108,7 +1110,7 @@ body.chat-immersive #view-chat .chat-composer{order:4!important}
   const savedMusicCookie=rememberedMusicCookie||sessionMusicCookie||'';
   const rememberLoginToggle=panel.querySelector('#neteaseRememberLogin');
   if(rememberLoginToggle){rememberLoginToggle.checked=true;if(savedMusicCookie&&!rememberedMusicCookie){try{localStorage.setItem('gyw_netease_cookie_remember_v1',savedMusicCookie)}catch(_){rememberLoginToggle.checked=false}}}
-  if(savedMusicCookie){status.textContent='网易云账号已在此设备登录';logoutBtn.hidden=false;qrArea.hidden=false;qrStatus.textContent='正在恢复已登录账号资料…'}
+  if(savedMusicCookie){status.textContent='已找到本机保存的网易云登录凭证，正在验证…';logoutBtn.hidden=false;qrArea.hidden=false;qrStatus.textContent='正在恢复已登录账号资料…'}
   rememberLoginToggle?.addEventListener('change',()=>{try{if(rememberLoginToggle.checked){const value=neteaseCookie||savedMusicCookie;if(value)localStorage.setItem('gyw_netease_cookie_remember_v1',value)}else localStorage.removeItem('gyw_netease_cookie_remember_v1')}catch(_){rememberLoginToggle.checked=false;toast('浏览器不允许保存本机登录状态')}});
   const stopQrPoll=()=>{if(qrPollTimer){clearInterval(qrPollTimer);qrPollTimer=null}};
   const musicApiGet=async(path,params={})=>{const base=apiBaseInput.value.trim().replace(/\/+$/,'');if(!base)throw new Error('请先填写网易云接口服务地址');if(!/^https?:\/\//i.test(base))throw new Error('接口地址需要以 http:// 或 https:// 开头');const u=new URL(base+path);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,String(v)));const resp=await fetch(u.toString(),{method:'GET',cache:'no-store'});const data=await resp.json().catch(()=>({}));if(!resp.ok)throw new Error(data.message||data.msg||`接口请求失败 ${resp.status}`);return data};
@@ -1160,7 +1162,7 @@ body.chat-immersive #view-chat .chat-composer{order:4!important}
   }
   async function playNeteaseSong(song,button){
     neteaseCurrentSong=song;nowPlaying.hidden=true;panel.querySelector('#libraryDrawerBackdrop').hidden=true;$$('.netease-song-row',songListEl).forEach(el=>el.classList.toggle('active',el===button));
-    const cover=imageSafe(song.al?.picUrl||song.album?.picUrl||song.album?.picUrl||'');panel.querySelector('#neteaseNowCover').src=cover;panel.querySelector('#togetherVinylArt').src=cover;panel.querySelector('#togetherArtBackground').style.backgroundImage=cover?`url("${cover}")`:'';panel.querySelector('#playerTrackTitle').textContent=song.name||'未命名歌曲';panel.querySelector('#playerTrackArtist').textContent=artistText(song);panel.querySelector('#playerChatCurrentSong').textContent='正在播放：'+(song.name||'未命名歌曲')+' — '+artistText(song);
+    const cover=imageSafe(song.al?.picUrl||song.album?.picUrl||song.album?.picUrl||'');panel.querySelector('#neteaseNowCover').src=cover;panel.querySelector('#togetherVinylArt').src=cover;if(!customBgObjectUrl){const image=cover?'url("'+cover+'")':'';bgLayer.style.backgroundImage=image;bgSharpLayer.style.backgroundImage=image}panel.querySelector('#playerTrackTitle').textContent=song.name||'未命名歌曲';panel.querySelector('#playerTrackArtist').textContent=artistText(song);panel.querySelector('#playerChatCurrentSong').textContent='正在播放：'+(song.name||'未命名歌曲')+' — '+artistText(song);
         panel.querySelector('#neteaseLyricStatus').textContent='正在读取歌词…';lyricBox.innerHTML='<p>歌词载入中…</p>';
     const id=song.id;
     const lyricTask=musicApiGet('/lyric',{id,timestamp:Date.now()}).then(res=>{
@@ -1203,7 +1205,7 @@ body.chat-immersive #view-chat .chat-composer{order:4!important}
     if(uid)loadNeteasePlaylists(uid,cookieValue);return {nick,uid,vipLabel};
   };
 
-  if(savedMusicCookie){loadNeteaseAccount(savedMusicCookie).then(info=>{qrStatus.textContent='已登录：'+info.nick}).catch(err=>{qrStatus.textContent='账号已连接，资料读取失败：'+err.message})}
+  if(savedMusicCookie){loadNeteaseAccount(savedMusicCookie).then(info=>{qrStatus.textContent='已恢复登录：'+info.nick;status.textContent='网易云账号已连接；本机凭证已保留'}).catch(err=>{qrStatus.textContent='本机仍保留登录凭证，但网易云服务暂未接受该会话：'+(err.message||'请检查网络或重新扫码')+'。页面更新不会清除凭证。';status.textContent='登录状态待验证；本机凭证未删除'})}
   qrStart.addEventListener('click',async()=>{stopQrPoll();const base=apiBaseInput.value.trim().replace(/\/+$/,'');if(!base){qrArea.hidden=false;qrStatus.textContent='请填写独立的网易云接口服务地址。';return}localStorage.setItem('gyw_netease_api_base_v1',base);qrStart.disabled=true;qrStart.textContent='正在生成…';qrArea.hidden=false;qrImage.removeAttribute('src');qrStatus.textContent='正在申请登录二维码…';try{const keyResp=await musicApiGet('/login/qr/key',{timestamp:Date.now()}),key=keyResp.data?.unikey||keyResp.data?.key||keyResp.unikey||keyResp.key;if(!key)throw new Error(keyResp.message||'接口没有返回二维码凭证');const imgResp=await musicApiGet('/login/qr/create',{key,qrimg:'true',timestamp:Date.now()});const imgRoot=imgResp.data?.data||imgResp.data||imgResp;
       let qr=imgRoot.qrimg||imgRoot.qrImg||imgRoot.image||imgRoot.img||imgRoot.qrurl||imgResp.qrimg||imgResp.qrurl;
       const qrUrl=imgRoot.qrurl||imgResp.qrurl||imgRoot.data?.qrurl||'';
