@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101117">
-<meta name="gyw-version" content="44">
+<meta name="gyw-version" content="45">
 <meta name="color-scheme" content="dark">
 <title>顾夜雯声小家 · A Place for Us</title>
 <style>
@@ -840,246 +840,96 @@ input,textarea,select{max-width:100%}.api-field input,.api-field textarea{font-s
 
 
 
-/* V43 — INK / a clean, frameless private messenger. All styles scoped. */
-body.chat-immersive #view-chat{
- --ink:#24262b;--ink-soft:#71737a;--paper:#f3f2f0;--sheet:#faf9f8;
- --incoming:#fff;--outgoing:#34363e;--ink-light:#fff;
- color:var(--ink);color-scheme:light;letter-spacing:0;
- background:var(--paper)!important;position:fixed!important;inset:0!important;
- height:var(--chat-viewport-height,100dvh)!important;overflow:hidden!important;
-}
-body.chat-immersive #view-chat .chat-shell{
- display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;
- width:100%!important;height:100%!important;max-width:850px!important;max-height:none!important;
- min-height:0!important;overflow:hidden!important;margin:0 auto!important;
- padding:env(safe-area-inset-top) 0 0!important;
- background:var(--paper)!important;border:0!important;border-radius:0!important;box-shadow:none!important;
-}
-body.chat-immersive #view-chat .chat-head{
- display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px;
- align-items:center;min-height:64px;padding:7px 12px!important;gap:6px;
- border:0!important;background:var(--sheet)!important;
- box-shadow:0 1px 0 rgba(35,37,43,.055);position:relative!important;
-}
-body.chat-immersive #view-chat .chat-back,
-body.chat-immersive #view-chat .chat-drawer-trigger{
- display:grid!important;place-items:center;width:44px;height:44px;
- background:transparent!important;border:0!important;box-shadow:none!important;
- color:var(--ink);border-radius:50%;padding:0;cursor:pointer;
-}
-body.chat-immersive #view-chat .chat-back svg,
-body.chat-immersive #view-chat .chat-drawer-trigger svg{
- width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.65;
- stroke-linecap:round;stroke-linejoin:round;
-}
-body.chat-immersive #view-chat .contact-summary{
- justify-self:center;display:flex;flex-direction:row;align-items:center;justify-content:center;
- gap:9px;width:auto;max-width:100%;padding:0;min-width:0;
- background:none;border:0;box-shadow:none;color:var(--ink);
-}
-body.chat-immersive #view-chat .contact-avatar{
- width:37px;height:37px;border-radius:50%;border:0;background:#e3e1df;color:#62636a;font-size:10px;
- overflow:hidden;flex:none;letter-spacing:0;
-}
-body.chat-immersive #view-chat .contact-copy{display:grid;gap:3px;min-width:0;text-align:left}
-body.chat-immersive #view-chat .chat-head-title{
- color:var(--ink);font-size:16px;font-weight:600;line-height:1.25;letter-spacing:.015em;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-body.chat-immersive #view-chat .chat-head-sub{display:none!important}
-body.chat-immersive #view-chat .contact-signature{
- display:block;color:#8b898b;font-size:10px;line-height:1.3;max-width:180px;
- margin:0;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-body.chat-immersive #view-chat .chat-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:nowrap}
-body.chat-immersive #view-chat .chat-actions #newChatBtn,
-body.chat-immersive #view-chat .chat-actions #togetherListenBtn{display:none!important}
-body.chat-immersive #view-chat .chat-head button:active{opacity:.55}
-body.chat-immersive #view-chat .chat-messages{
- display:flex!important;min-height:0!important;height:auto!important;max-height:none!important;
- overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
- background:var(--paper)!important;scroll-behavior:auto!important;scrollbar-width:none;
- padding:20px 15px 16px!important;gap:11px;align-items:stretch;
-}
-body.chat-immersive #view-chat .chat-messages::-webkit-scrollbar{display:none}
-body.chat-immersive #view-chat .chat-row{
- display:flex;align-items:flex-end;gap:9px;min-width:0;flex:none;max-width:100%;
-}
-body.chat-immersive #view-chat .chat-row.assistant{justify-content:flex-start}
-body.chat-immersive #view-chat .chat-row.user{justify-content:flex-end}
-body.chat-immersive #view-chat .chat-avatar{
- display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;
- border-radius:50%;border:0;overflow:hidden;margin:0 0 1px;
- background:#deddda;color:#68676c;font-size:9px;letter-spacing:.02em;
-}
-body.chat-immersive #view-chat .chat-avatar img,
-body.chat-immersive #view-chat .contact-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-body.chat-immersive #view-chat .chat-row .chat-bubble{
- min-width:0;width:fit-content;max-width:calc(100% - 76px);position:relative;
- padding:10px 14px;line-height:1.65;font-size:15px;font-weight:400;
- border:0!important;box-shadow:none!important;letter-spacing:.005em;overflow-wrap:anywhere;
- white-space:pre-wrap;overflow:hidden;word-break:break-word;
-}
-body.chat-immersive #view-chat .chat-row .chat-bubble::before{content:none!important}
-body.chat-immersive #view-chat .chat-row.assistant .chat-bubble{
- background:var(--incoming)!important;color:var(--ink);border-radius:17px 17px 17px 4px;
-}
-body.chat-immersive #view-chat .chat-row.user .chat-bubble{
- background:var(--outgoing)!important;color:var(--ink-light);border-radius:17px 17px 4px 17px;
-}
-body.chat-immersive #view-chat .chat-row .chat-bubble .bubble-meta{display:none}
-body.chat-immersive #view-chat .chat-bubble .message-image{
- display:block;width:auto;height:auto;max-width:100%;max-height:280px;object-fit:contain;
- border-radius:10px;margin:3px 0;box-shadow:none;
-}
-body.chat-immersive #view-chat .chat-bubble .chat-special-card{max-width:100%;box-shadow:none;white-space:normal}
-body.chat-immersive #view-chat .chat-time-separator{
- align-self:center;flex:none;font-size:11px;line-height:1.4;color:#949295;
- padding:10px 0 4px;letter-spacing:.02em;
-}
-body.chat-immersive #view-chat .chat-empty{
- margin:auto;text-align:center;padding:20px;color:#87868a;line-height:1.8;font-size:13px;letter-spacing:0;
-}
-body.chat-immersive #view-chat .chat-messages>.chat-bubble.assistant{
- align-self:flex-start;background:var(--incoming);color:var(--ink-soft);
- margin-left:41px;font-size:13px;border:0;box-shadow:none;border-radius:16px 16px 16px 4px;
-}
-body.chat-immersive #view-chat .chat-bottom{
- display:flex;flex-direction:column;min-width:0;min-height:0;max-height:65%;
- background:var(--sheet);padding-bottom:env(safe-area-inset-bottom);position:relative;z-index:3;
- box-shadow:0 -1px 0 rgba(35,37,43,.055);
-}
-body.chat-immersive #view-chat .chat-image-preview{
- order:0!important;background:transparent;padding:10px 18px 0;max-height:90px!important;
-}
-body.chat-immersive #view-chat .chat-image-preview:empty{display:none!important}
-body.chat-immersive #view-chat .chat-composer{
- order:1!important;position:relative!important;inset:auto!important;transform:none!important;
- min-height:60px!important;flex:0 0 auto!important;padding:10px 13px!important;
- display:flex!important;align-items:flex-end;gap:9px;isolation:auto!important;
- background:transparent!important;border:0!important;box-shadow:none!important;
-}
-body.chat-immersive #view-chat .chat-plus-wrap{order:0;flex:none}
-body.chat-immersive #view-chat .attach-button{
- display:grid;place-items:center;width:40px;height:42px;padding:0;
- color:var(--ink);background:transparent;border:0;box-shadow:none;border-radius:50%;
-}
-body.chat-immersive #view-chat .attach-button svg{
- width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.65;
- stroke-linecap:round;transition:transform .18s ease;
-}
-body.chat-immersive #view-chat .attach-button[aria-expanded="true"] svg{transform:rotate(45deg)}
-body.chat-immersive #view-chat .chat-input{
- order:1;flex:1 1 auto;min-width:0!important;min-height:42px;max-height:115px;
- background:#eeedeb!important;color:var(--ink);border:0!important;outline:0!important;
- box-shadow:none!important;border-radius:21px;padding:11px 15px;font-size:15px;line-height:20px;letter-spacing:0;
-}
-body.chat-immersive #view-chat .chat-input::placeholder{color:#939195}
-body.chat-immersive #view-chat .chat-input:focus{background:#e8e7e5!important}
-body.chat-immersive #view-chat .chat-send{
- order:2;width:42px!important;min-width:42px!important;flex:0 0 42px!important;
- height:42px!important;min-height:42px!important;padding:0;
- border:0!important;border-radius:50%!important;background:var(--outgoing)!important;
- box-shadow:none!important;color:#fff!important;
-}
-body.chat-immersive #view-chat .chat-send svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-body.chat-immersive #view-chat .chat-send:disabled{opacity:.45}
-body.chat-immersive #view-chat .chat-plus-menu{
- order:2!important;position:relative!important;inset:auto!important;
- width:100%!important;min-height:0!important;flex:0 1 auto!important;
- max-height:min(36dvh,265px)!important;overflow:auto!important;overscroll-behavior:contain;
- grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px 5px!important;
- padding:12px 15px 16px!important;border:0!important;border-radius:0!important;
- background:var(--sheet)!important;box-shadow:none!important;
-}
-body.chat-immersive #view-chat .chat-plus-menu:not(.open){display:none!important}
-body.chat-immersive #view-chat .chat-plus-menu.open{display:grid!important}
-body.chat-immersive #view-chat .chat-plus-menu button{
- display:flex;flex-direction:column;align-items:center;justify-content:center!important;
- padding:4px 0!important;gap:6px!important;min-height:0!important;background:transparent!important;border:0!important;
-}
-body.chat-immersive #view-chat .chat-plus-menu .feature-art{
- width:40px!important;height:36px!important;border-radius:0!important;border:0!important;
- background:transparent!important;box-shadow:none!important;color:var(--ink)!important;
-}
-body.chat-immersive #view-chat .chat-plus-menu .feature-art svg{
- width:27px!important;height:27px!important;stroke-width:1.45;stroke:currentColor;
-}
-body.chat-immersive #view-chat .chat-plus-menu .feature-label{
- font-size:11px!important;letter-spacing:.015em;color:#67666b!important;line-height:1.3;
-}
-body.chat-immersive #view-chat .chat-plus-menu button:active{opacity:.55}
-body.chat-immersive #view-chat .chat-plus-menu button[data-plus-action="voice"],
-body.chat-immersive #view-chat .chat-plus-menu button[data-plus-action="offline"],
-body.chat-immersive #view-chat .chat-plus-menu button[data-plus-action="phone"]{opacity:.5}
-#chatToolsDrawer .drawer-chat-shortcuts{display:flex;gap:8px;margin:0 0 10px}
-#chatToolsDrawer .drawer-chat-shortcuts button{flex:1;min-height:38px;border:0;background:#ffffff0b;border-radius:9px;color:#e4e2df;font-size:12px}
-@media(min-width:760px){
- body.chat-immersive #view-chat .chat-messages{padding-inline:30px!important}
- body.chat-immersive #view-chat .chat-row .chat-bubble{max-width:68%}
-}
-@media(max-width:360px){
- body.chat-immersive #view-chat .chat-messages{padding-inline:10px!important}
- body.chat-immersive #view-chat .chat-row .chat-bubble{max-width:calc(100% - 59px);font-size:14px}
- body.chat-immersive #view-chat .chat-composer{padding-inline:8px!important;gap:6px}
-}
-@media(max-height:520px){body.chat-immersive #view-chat .chat-plus-menu{max-height:28dvh!important;padding-block:7px!important;gap:7px!important}}
-@media(prefers-reduced-motion:reduce){body.chat-immersive #view-chat .attach-button svg{transition:none}}
 
-
-/* V44 — WeChat layout: explicit grid placement defeats legacy flex order. */
+/* V45 NOIR — QQ-style private messenger, scoped */
 body.chat-immersive #view-chat{
- --paper:#111111;--sheet:#191919;--ink:#ededed;--ink-soft:#a1a1a1;--incoming:#2b2b2b;--outgoing:#95ec69;--ink-light:#172414;
- background:var(--paper)!important;color-scheme:dark;
+ --mq-bg:#0d0e10;--mq-chrome:#111214;--mq-panel:#1c1d20;--mq-text:#f0f1f3;--mq-out:#245ff0;--mq-in:#24262c;
+ color:var(--mq-text);color-scheme:dark;letter-spacing:0;background:var(--mq-bg)!important;
+ position:fixed!important;inset:0!important;height:var(--chat-viewport-height,100dvh)!important;overflow:hidden!important;
 }
 body.chat-immersive #view-chat .chat-shell{
  display:flex!important;flex-direction:column!important;grid-template-rows:none!important;
- height:100%!important;min-height:0!important;overflow:hidden!important;
+ width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;max-width:840px!important;
+ margin:0 auto!important;padding:env(safe-area-inset-top) 0 0!important;overflow:hidden!important;
+ background:var(--mq-bg)!important;border:0!important;border-radius:0!important;box-shadow:none!important;
 }
 body.chat-immersive #view-chat .chat-shell>.chat-head{
- order:0!important;flex:0 0 auto!important;position:relative!important;
+ order:0!important;flex:0 0 auto!important;display:grid!important;grid-template-columns:42px minmax(0,1fr) auto;
+ align-items:center;min-height:62px;padding:7px 12px!important;gap:7px;
+ background:var(--mq-chrome)!important;border:0!important;box-shadow:0 1px 0 #ffffff0c!important;
 }
-body.chat-immersive #view-chat .chat-shell>#chatMessages{
- order:1!important;flex:1 1 0px!important;min-height:0!important;overflow-y:auto!important;
- padding:15px 12px 18px!important;gap:12px;
+body.chat-immersive #view-chat .chat-back,body.chat-immersive #view-chat #chatDrawerBtn{
+ display:grid!important;place-items:center;width:42px;height:44px;padding:0;border:0!important;
+ background:transparent!important;color:#f0f1f3!important;border-radius:10px;cursor:pointer;
 }
-body.chat-immersive #view-chat .chat-shell>.chat-bottom{
- order:2!important;flex:0 0 auto!important;display:flex!important;flex-direction:column!important;
- position:relative!important;inset:auto!important;width:100%!important;max-height:none!important;
- margin:0!important;min-height:0!important;background:#191919!important;
- padding:0 0 env(safe-area-inset-bottom)!important;
+body.chat-immersive #view-chat .chat-back svg,body.chat-immersive #view-chat #chatDrawerBtn svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8}
+body.chat-immersive #view-chat .chat-actions{display:flex;align-items:center;flex-wrap:nowrap;gap:0}
+body.chat-immersive #view-chat .chat-actions #newChatBtn,body.chat-immersive #view-chat .chat-actions #togetherListenBtn{display:none!important}
+body.chat-immersive #view-chat .chat-release{font-size:9px;color:#9699a2;letter-spacing:.08em;white-space:nowrap;padding:0 4px}
+body.chat-immersive #view-chat .contact-summary{justify-self:start;display:flex;min-width:0;max-width:100%;gap:10px;color:var(--mq-text);border:0;background:none;padding:0;align-items:center}
+body.chat-immersive #view-chat .contact-avatar{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:#31353e;color:#e4e8f0;overflow:hidden}
+body.chat-immersive #view-chat .contact-copy{display:grid;min-width:0;gap:4px;text-align:left}
+body.chat-immersive #view-chat .chat-head-title{font-size:16px;font-weight:600;letter-spacing:.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f6f6f8!important}
+body.chat-immersive #view-chat #chatModelLabel{display:none!important}
+body.chat-immersive #view-chat .contact-signature{display:block!important;color:#888c95;letter-spacing:0;font-size:10px;margin:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.chat-immersive #view-chat .chat-shell>.chat-messages{
+ order:1!important;flex:1 1 0!important;display:flex!important;min-height:0!important;height:auto!important;max-height:none!important;
+ overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+ background:var(--mq-bg)!important;padding:17px 13px 18px!important;gap:10px;
+ color:var(--mq-text);scroll-behavior:auto!important;align-items:stretch;scrollbar-width:none;
 }
-body.chat-immersive #view-chat .chat-bottom>#chatImagePreview{order:0!important;flex:0 0 auto!important}
-body.chat-immersive #view-chat .chat-bottom>#chatComposerForm{
- order:1!important;flex:0 0 auto!important;position:relative!important;inset:auto!important;
- display:flex!important;align-items:center!important;min-height:57px!important;
- padding:8px 10px!important;background:#191919!important;border-top:1px solid #ffffff0b!important;
+body.chat-immersive #view-chat .chat-row{display:flex;align-items:flex-start!important;gap:9px;flex:none;min-width:0;max-width:100%}
+body.chat-immersive #view-chat .chat-row.assistant{justify-content:flex-start}
+body.chat-immersive #view-chat .chat-row.user{justify-content:flex-end}
+body.chat-immersive #view-chat .chat-avatar{display:grid;place-items:center;flex:0 0 37px;width:37px;height:37px;border:0!important;border-radius:50%!important;overflow:hidden;background:#282b33;color:#d8deeb;font-size:10px;margin:1px 0 0}
+body.chat-immersive #view-chat .chat-avatar img,body.chat-immersive #view-chat .contact-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+body.chat-immersive #view-chat .chat-row .chat-bubble{
+ position:relative;max-width:min(calc(100% - 58px),560px)!important;min-width:0;width:fit-content;
+ padding:9px 12px!important;font-size:15px!important;font-weight:400;line-height:1.62!important;letter-spacing:0;
+ border:0!important;box-shadow:none!important;overflow:visible;overflow-wrap:anywhere;white-space:pre-wrap;
 }
-body.chat-immersive #view-chat .chat-bottom>#chatPlusMenu{
- order:2!important;position:relative!important;inset:auto!important;flex:0 0 auto!important;
- max-height:min(35dvh,260px)!important;overflow-y:auto!important;background:#202020!important;
- padding:15px 10px 16px!important;gap:14px 6px!important;
-}
-body.chat-immersive #view-chat #chatPlusMenu:not(.open){display:none!important}
-body.chat-immersive #view-chat #chatPlusMenu.open{display:grid!important}
-body.chat-immersive #view-chat .chat-row{align-items:flex-start;gap:10px}
-body.chat-immersive #view-chat .chat-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:6px;background:#333}
-body.chat-immersive #view-chat .chat-row .chat-bubble{font-size:15px;line-height:1.55;padding:9px 12px;max-width:calc(100% - 62px);overflow:visible;border-radius:7px!important}
-body.chat-immersive #view-chat .chat-row .chat-bubble::before{content:""!important;position:absolute;top:12px;border:6px solid transparent}
-body.chat-immersive #view-chat .chat-row.user .chat-bubble::before{right:-11px;border-left-color:var(--outgoing)}
-body.chat-immersive #view-chat .chat-row.assistant .chat-bubble::before{left:-11px;border-right-color:var(--incoming)}
-body.chat-immersive #view-chat .chat-time-separator{color:#858585}
-body.chat-immersive #view-chat .chat-input{background:#2b2b2b!important;color:#eee;border-radius:6px!important;font-size:16px;min-height:40px;line-height:20px;padding:10px}
-body.chat-immersive #view-chat .chat-input:focus{background:#303030!important}
-body.chat-immersive #view-chat .chat-send{background:#07c160!important;color:white!important;border-radius:6px!important;width:54px!important;min-width:54px!important;flex-basis:54px!important;font-size:14px}
-body.chat-immersive #view-chat .chat-plus-wrap{order:3!important}
-body.chat-immersive #view-chat .attach-button{color:#eee}
-body.chat-immersive #view-chat .chat-plus-menu .feature-art{background:transparent!important;color:#dedede!important;border:0!important;box-shadow:none!important}
-body.chat-immersive #view-chat .chat-plus-menu .feature-label{color:#aaa!important}
-body.chat-immersive #view-chat .contact-signature{color:#999}
-body.chat-immersive #view-chat .chat-release{font-size:9px;color:#929292;margin-left:4px}
-@media(max-height:480px){body.chat-immersive #view-chat .chat-bottom>#chatPlusMenu{max-height:27dvh!important}}
-
+body.chat-immersive #view-chat .chat-row.user .chat-bubble{background:var(--mq-out)!important;color:#fff!important;border-radius:13px 4px 13px 13px!important}
+body.chat-immersive #view-chat .chat-row.assistant .chat-bubble{background:var(--mq-in)!important;color:#f2f3f6!important;border-radius:4px 13px 13px 13px!important}
+body.chat-immersive #view-chat .chat-row .chat-bubble:before{content:none!important}
+body.chat-immersive #view-chat .bubble-meta{display:none!important}
+body.chat-immersive #view-chat .chat-bubble .message-image{display:block;max-width:100%;max-height:300px;width:auto;height:auto;object-fit:contain;margin:3px 0;border-radius:9px}
+body.chat-immersive #view-chat .chat-bubble .chat-special-card{max-width:100%;box-shadow:none;white-space:normal}
+body.chat-immersive #view-chat .chat-time-separator{display:block;align-self:center;flex:none;color:#80838b;font-size:11px;line-height:1.4;padding:10px 0 6px;text-align:center}
+body.chat-immersive #view-chat .chat-empty{margin:auto;color:#858891;font-size:13px;letter-spacing:0;padding:40px 12px}
+body.chat-immersive #view-chat .chat-messages>.chat-bubble.assistant{align-self:flex-start;margin-left:46px;background:#24262c;color:#b8bdc6;font-size:13px}
+body.chat-immersive #view-chat .chat-shell>.chat-bottom{order:2!important;display:flex!important;flex-direction:column!important;flex:0 0 auto!important;min-width:0;min-height:0;max-height:76%;background:var(--mq-chrome)!important;padding-bottom:env(safe-area-inset-bottom);position:relative;z-index:3;box-shadow:0 -1px 0 #ffffff0c}
+body.chat-immersive #view-chat .chat-bottom>.chat-image-preview{order:0!important;background:var(--mq-chrome);padding:6px 12px;max-height:100px!important}
+body.chat-immersive #view-chat .chat-image-preview:empty{display:none!important}
+body.chat-immersive #view-chat .chat-bottom>.chat-composer{order:1!important;position:relative!important;inset:auto!important;transform:none!important;display:flex!important;flex:0 0 auto!important;background:var(--mq-chrome)!important;min-height:0!important;padding:9px 13px 5px!important;gap:10px;align-items:flex-end;border:0!important;isolation:auto!important;box-shadow:none!important}
+body.chat-immersive #view-chat .chat-input{flex:1;min-height:43px;min-width:0!important;border:0!important;border-radius:12px!important;padding:10px 12px;background:#242528!important;color:#f5f5f7!important;font-size:16px!important;line-height:1.45;max-height:120px;letter-spacing:0;box-shadow:none;resize:none}
+body.chat-immersive #view-chat .chat-input::placeholder{color:#797c84}
+body.chat-immersive #view-chat .chat-input:focus{outline:1px solid #ffffff16!important}
+body.chat-immersive #view-chat .chat-send{flex:0 0 65px!important;width:65px!important;min-width:65px!important;height:43px!important;min-height:43px!important;border:0!important;border-radius:12px!important;background:#245ff0!important;color:#fff!important;font-size:14px;font-weight:600;box-shadow:none!important}
+body.chat-immersive #view-chat .chat-send:disabled{opacity:.45}
+body.chat-immersive #view-chat .chat-bottom>.chat-shortcuts{order:2!important;flex:none;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;background:var(--mq-chrome);padding:3px 8px 5px;gap:0;min-height:49px}
+body.chat-immersive #view-chat .chat-shortcuts button{display:grid!important;place-items:center;width:100%!important;height:44px!important;border:0!important;padding:0;background:transparent!important;color:#f0f0f3!important;border-radius:9px;cursor:pointer}
+body.chat-immersive #view-chat .chat-shortcuts button svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+body.chat-immersive #view-chat .chat-shortcuts button:active{background:#25262a!important}
+body.chat-immersive #view-chat .chat-shortcuts .chat-plus-wrap{width:100%;height:44px}
+body.chat-immersive #view-chat .chat-shortcuts #attachChatImage{position:relative!important;z-index:auto!important}
+body.chat-immersive #view-chat #attachChatImage svg{transition:transform .15s ease}
+body.chat-immersive #view-chat #attachChatImage[aria-expanded="true"] svg{transform:rotate(45deg)}
+body.chat-immersive #view-chat .chat-bottom>.chat-plus-menu{order:3!important;position:relative!important;inset:auto!important;flex:0 1 auto!important;min-height:0!important;background:var(--mq-panel)!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:19px 15px 18px!important;gap:18px 6px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;max-height:min(43dvh,330px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+body.chat-immersive #view-chat .chat-bottom>.chat-plus-menu:not(.open){display:none!important}
+body.chat-immersive #view-chat .chat-bottom>.chat-plus-menu.open{display:grid!important}
+body.chat-immersive #view-chat .chat-plus-menu button{display:flex;align-items:center;flex-direction:column;min-height:0!important;height:auto!important;gap:8px!important;padding:0!important;justify-content:flex-start!important;background:transparent!important;border:0!important}
+body.chat-immersive #view-chat .chat-plus-menu .feature-art{width:54px!important;height:54px!important;border-radius:14px!important;background:#08090b!important;border:0!important;box-shadow:none!important;color:var(--tool-color,#a9b8ce)!important}
+body.chat-immersive #view-chat .chat-plus-menu .feature-art svg{width:28px!important;height:28px!important;stroke-width:1.8;fill:none;stroke:currentColor}
+body.chat-immersive #view-chat .chat-plus-menu .feature-art svg .fill{fill:currentColor;stroke:none}
+body.chat-immersive #view-chat .chat-plus-menu button:active .feature-art{background:#292c33!important}
+body.chat-immersive #view-chat .chat-plus-menu .feature-label{font-size:11px!important;line-height:1.35;color:#b2b4bc!important}
+body.chat-immersive #view-chat .chat-plus-menu button[data-plus-action="offline"],body.chat-immersive #view-chat .chat-plus-menu button[data-plus-action="phone"]{opacity:.55}
+body.chat-immersive #view-chat .chat-expressions{order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:0 1 auto;min-height:0;padding:14px 12px 18px;background:#1c1d20;max-height:30dvh;overflow:auto}
+body.chat-immersive #view-chat .chat-expressions[hidden]{display:none!important}
+body.chat-immersive #view-chat .chat-expressions button{border:0;background:#27292e;color:#f1f1f3;border-radius:9px;padding:11px 2px;font-size:16px;cursor:pointer}
+@media(max-width:360px){body.chat-immersive #view-chat .chat-head{padding-inline:5px!important;gap:4px}body.chat-immersive #view-chat .chat-avatar{flex-basis:34px;width:34px;height:34px}body.chat-immersive #view-chat .chat-row .chat-bubble{font-size:14px!important;max-width:calc(100% - 50px)!important}body.chat-immersive #view-chat .chat-plus-menu{padding-inline:8px!important;gap:14px 4px!important}body.chat-immersive #view-chat .chat-plus-menu .feature-art{width:48px!important;height:48px!important}}
+@media(max-height:540px){body.chat-immersive #view-chat .chat-bottom>.chat-plus-menu{max-height:31dvh!important;padding-block:10px!important}}
+@media(min-width:760px){body.chat-immersive #view-chat .chat-messages{padding-inline:24px!important}}
 </style>
 <meta name="app-build" content="v26-moon-splash-netease-account">
 <meta name="referrer" content="no-referrer"></head>
@@ -1246,20 +1096,13 @@ body.chat-immersive #view-chat .chat-release{font-size:9px;color:#929292;margin-
   <section class="view" id="view-chat">
    
    <div class="chat-shell">
-    <div class="chat-head"><button class="chat-back" type="button" data-go="home" aria-label="返回小屋" title="返回小屋"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="contact-summary" id="contactProfileBtn" aria-label="编辑联系人资料"><span class="contact-avatar" id="contactAvatar">GSY</span><span class="contact-copy"><span class="chat-head-title" id="contactDisplayName">顾时夜</span><span class="chat-release">V44</span><span class="chat-head-sub" id="chatModelLabel">API 尚未配置</span><span class="contact-signature" id="contactSignature">不必担心，交给我。</span></span></button><div class="chat-actions"><button class="chat-action" id="togetherListenBtn">♫ 一起听</button><button class="chat-action" id="newChatBtn" type="button" aria-label="新对话" title="新对话">＋</button><button class="chat-drawer-trigger" id="chatDrawerBtn" type="button" aria-label="聊天详情与工具" title="聊天详情与工具"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button></div></div>
+    <div class="chat-head"><button class="chat-back" type="button" data-go="home" aria-label="返回小屋" title="返回小屋"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="contact-summary" id="contactProfileBtn" aria-label="编辑联系人资料"><span class="contact-avatar" id="contactAvatar">GSY</span><span class="contact-copy"><span class="chat-head-title" id="contactDisplayName">顾时夜</span><span class="chat-release">V44</span><span class="chat-head-sub" id="chatModelLabel">API 尚未配置</span><span class="contact-signature" id="contactSignature">不必担心，交给我。</span></span></button><div class="chat-actions"><span class="chat-release" title="通讯界面版本">V45</span><button class="chat-action" id="togetherListenBtn">♫ 一起听</button><button class="chat-action" id="newChatBtn" type="button" aria-label="新对话" title="新对话">＋</button><button class="chat-drawer-trigger" id="chatDrawerBtn" type="button" aria-label="聊天详情与工具" title="聊天详情与工具"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button></div></div>
     <div class="chat-messages" id="chatMessages"><div class="chat-empty">把这里当作可以随时回来的地方。<br>配置接口后，就能开始聊天。</div></div>
-    <div class="chat-bottom"><div id="chatImagePreview" class="chat-image-preview"></div><form class="chat-composer" id="chatComposerForm" autocomplete="off"><div class="chat-plus-wrap"><button type="button" class="attach-button" id="attachChatImage" aria-label="聊天功能" aria-controls="chatPlusMenu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></button></div><input type="file" id="chatImageInput" accept="image/*" multiple hidden><input type="file" id="chatCameraInput" accept="image/*" capture="environment" hidden><textarea class="chat-input" id="chatInput" rows="1" placeholder="说点什么……"></textarea><button type="submit" class="chat-send" id="chatSend" aria-label="发送消息" title="发送消息">发送</button></form><div class="chat-plus-menu" id="chatPlusMenu">
-<button type="button" data-plus-action="image"><span class="feature-art"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.7"/><path d="m4 17 5-5 3 3 3-4 5 6"/></svg></span><span class="feature-label">图片</span></button>
-<button type="button" data-plus-action="camera"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13" r="4"/></svg></span><span class="feature-label">拍照</span></button>
-<button type="button" data-plus-action="voice"><span class="feature-art"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></span><span class="feature-label">语音</span></button>
-<button type="button" data-plus-action="location"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="feature-label">位置</span></button>
-<button type="button" data-plus-action="offline"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4zM8 20h8m-4-4v4"/><path d="m8 8 8 4-8 4z"/></svg></span><span class="feature-label">线下</span></button>
-<button type="button" data-plus-action="video"><span class="feature-art"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3z"/></svg></span><span class="feature-label">视频</span></button>
-<button type="button" data-plus-action="transfer"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 10h16M8 15h4"/><path d="m13 4 3 3-3 3"/></svg></span><span class="feature-label">转账</span></button>
-<button type="button" data-plus-action="diary"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="feature-label">日记</span></button>
-<button type="button" data-plus-action="phone"><span class="feature-art"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/><path d="M9 8h6"/></svg></span><span class="feature-label">查手机</span></button>
-<button type="button" data-plus-action="memory"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/><path d="M3 7v10m18-10v10"/></svg></span><span class="feature-label">记忆</span></button>
-</div></div>
+    <div class="chat-bottom"><div id="chatImagePreview" class="chat-image-preview"></div>
+<form class="chat-composer" id="chatComposerForm" autocomplete="off"><input type="file" id="chatImageInput" accept="image/*" multiple hidden><input type="file" id="chatCameraInput" accept="image/*" capture="environment" hidden><textarea class="chat-input" id="chatInput" rows="1" placeholder="说点什么……"></textarea><button type="submit" class="chat-send" id="chatSend" aria-label="发送消息" title="发送消息">发送</button></form>
+<div class="chat-shortcuts" role="toolbar" aria-label="聊天快捷功能"><button type="button" data-noir-shortcut="voice" aria-label="语音消息（暂未接入）" title="语音消息（暂未接入）"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></button><button type="button" data-noir-shortcut="image" aria-label="图片" title="图片"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.7"/><path d="m4 17 5-5 3 3 3-4 5 6"/></svg></button><button type="button" data-noir-shortcut="camera" aria-label="拍照" title="拍照"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" data-noir-shortcut="music" aria-label="一起听" title="一起听"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg></button><button type="button" data-noir-shortcut="expressions" aria-label="表情" title="表情"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 2 3 3 4 3s3-1 4-3M8.5 9h.01M15.5 9h.01" stroke-width="2"/></svg></button><div class="chat-plus-wrap"><button type="button" class="attach-button" id="attachChatImage" aria-label="更多功能" aria-controls="chatPlusMenu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><path d="M12 7v10M7 12h10"/></svg></button></div></div>
+<div class="chat-plus-menu" id="chatPlusMenu" aria-label="更多聊天功能"><button type="button" data-plus-action="call" title="模拟文字通话" style="--tool-color:#10a8fa"><span class="feature-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M5 2.5 9 6.2c.5.5.6 1.2.2 1.7L7.5 10c1.5 3.1 3.4 5 6.5 6.5l2.2-1.7a1.3 1.3 0 0 1 1.7.2l3.7 4c.4.5.4 1.2-.1 1.7C16.4 25.7-1.7 7.6 3.3 2.6c.5-.5 1.2-.5 1.7-.1Z"/><path d="M15 3a7 7 0 0 1 6 6M15 7a3 3 0 0 1 2 2"/></svg></span><span class="feature-label">文字通话</span></button><button type="button" data-plus-action="video" style="--tool-color:#10a8fa"><span class="feature-art"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3z"/></svg></span><span class="feature-label">视频（文字）</span></button><button type="button" data-plus-action="location" style="--tool-color:#10a8fa"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="feature-label">位置</span></button><button type="button" data-plus-action="favorites" title="收藏" style="--tool-color:#ffb91c"><span class="feature-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" fill-rule="evenodd" d="M6 3h12a2 2 0 0 1 2 2v17l-8-5-8 5V5a2 2 0 0 1 2-2Zm6 3-1.5 3-3.5.5 2.5 2.5-.6 3.5 3.1-1.7 3.1 1.7-.6-3.5 2.5-2.5-3.5-.5Z"/></svg></span><span class="feature-label">收藏</span></button><button type="button" data-plus-action="redpacket" title="小屋内互动红包" style="--tool-color:#ff416e"><span class="feature-art"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="fill" x="5" y="2" width="14" height="20" rx="3"/><path d="M6 6c3 3 9 3 12 0M10 11l2 3 2-3m-5 3h6m-6 3h6m-3-3v5" stroke="#ffe1a0"/></svg></span><span class="feature-label">红包</span></button><button type="button" data-plus-action="transfer" style="--tool-color:#06d478"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 10h16M8 15h4"/><path d="m13 4 3 3-3 3"/></svg></span><span class="feature-label">转账</span></button><button type="button" data-plus-action="diary" style="--tool-color:#b8a5f4"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="feature-label">日记</span></button><button type="button" data-plus-action="memory" style="--tool-color:#9dbafa"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/><path d="M3 7v10m18-10v10"/></svg></span><span class="feature-label">记忆</span></button><button type="button" data-plus-action="offline" style="--tool-color:#d7a584"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4zM8 20h8m-4-4v4"/><path d="m8 8 8 4-8 4z"/></svg></span><span class="feature-label">线下</span></button><button type="button" data-plus-action="phone" style="--tool-color:#7db9e5"><span class="feature-art"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/><path d="M9 8h6"/></svg></span><span class="feature-label">查手机</span></button></div>
+<div class="chat-expressions" hidden aria-label="常用表情"><button type="button" data-chat-expression="030">030</button><button type="button" data-chat-expression="ovo">ovo</button><button type="button" data-chat-expression="qwq">qwq</button><button type="button" data-chat-expression="u3u">u3u</button><button type="button" data-chat-expression="^^">^^</button><button type="button" data-chat-expression="T T">T T</button><button type="button" data-chat-expression="ᗜ ֊ ᗜ">ᗜ ֊ ᗜ</button><button type="button" data-chat-expression="抱抱">抱抱</button><button type="button" data-chat-expression="亲亲">亲亲</button></div></div>
     <div class="chat-status" id="chatStatus">对话保存在当前浏览器。导出备份不会包含接口地址、Key 或音乐登录凭据。</div>
    </div>
 
@@ -1309,7 +1152,7 @@ body.chat-immersive #view-chat .chat-release{font-size:9px;color:#929292;margin-
  let selectedMood=''; let editingDiary=null; let photoDb=null; let toastTimer;
  function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
  function updateDate(){const d=new Date();$('#topDay').textContent=d.toLocaleDateString('en-US',{month:'short',day:'2-digit'}).toUpperCase();$('#topWeek').textContent=`${d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()} · ${d.getFullYear()}`;$('#heroDate').textContent=`${d.getFullYear()} / ${pad(d.getMonth()+1)} / ${pad(d.getDate())}`;$('#moodTodayDate').textContent=`${pad(d.getMonth()+1)}.${pad(d.getDate())}`}
- function setTab(tab){$$('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${tab}`));$$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.tab===tab));document.body.classList.toggle('chat-immersive',tab==='chat');if(tab!=='chat')togglePlusMenu(false);closeChatDrawer();if(tab==='chat')requestAnimationFrame(()=>{const box=$('#chatMessages');if(box)box.scrollTop=box.scrollHeight});window.scrollTo({top:0,behavior:'smooth'});if(tab==='album')renderPhotos();if(tab==='decor')renderKeepsakes();if(tab==='memory')renderMemoryGalaxy();if(tab==='mood'){renderMoods();renderMoodInsights()}if(tab==='diary'){renderDiaries();renderDiaryScheduleUI()}}
+ function setTab(tab){$$('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${tab}`));$$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.tab===tab));document.body.classList.toggle('chat-immersive',tab==='chat');if(tab!=='chat'){togglePlusMenu(false);closeNoirExpressions()}closeChatDrawer();if(tab==='chat')requestAnimationFrame(()=>{const box=$('#chatMessages');if(box)box.scrollTop=box.scrollHeight});window.scrollTo({top:0,behavior:'smooth'});if(tab==='album')renderPhotos();if(tab==='decor')renderKeepsakes();if(tab==='memory')renderMemoryGalaxy();if(tab==='mood'){renderMoods();renderMoodInsights()}if(tab==='diary'){renderDiaries();renderDiaryScheduleUI()}}
  function openChatDrawer(){togglePlusMenu(false);const d=$('#chatToolsDrawer');d.classList.add('open');d.setAttribute('aria-hidden','false')}
  function closeChatDrawer(){const d=$('#chatToolsDrawer');if(!d)return;d.classList.remove('open');d.setAttribute('aria-hidden','true')}
  $('#chatDrawerBtn').onclick=openChatDrawer;$$('[data-chat-shortcut]').forEach(b=>b.onclick=()=>{closeChatDrawer();if(b.dataset.chatShortcut==='new')$('#newChatBtn').click();else $('#togetherListenBtn').click()});$('#chatDrawerClose').onclick=closeChatDrawer;$('#chatDrawerScrim').onclick=closeChatDrawer;$('#drawerProfileBtn').onclick=()=>{closeChatDrawer();profileModal()};$('#drawerApiBtn').onclick=()=>{closeChatDrawer();apiModal()};$('#chatModelLabel').style.cursor='pointer';$('#chatModelLabel').title='点击配置 API 接口';$('#chatModelLabel').onclick=e=>{e.stopPropagation();apiModal()};$$('[data-drawer-tab]').forEach(b=>b.onclick=()=>{closeChatDrawer();setTab(b.dataset.drawerTab)});
@@ -1799,7 +1642,10 @@ function nearestGalaxyStar(x,y){let hit=null,best=Infinity;for(const p of galaxy
  function openSpecialDetail(id){const c=chatActive(),m=c.messages.find(x=>x.special?.id===id);if(!m)return;const d=m.special,isPacket=d.type==='redpacket',isTransfer=d.type==='transfer';if(!isPacket&&!isTransfer)return;const title=isPacket?'红包详情':'转账详情',status=d.status||'等待回应',amount=escapeHTML(d.amount||'0.00'),note=escapeHTML(d.note||''),sender=escapeHTML(chatProfile.user.id||'雅雯'),receiver=escapeHTML(chatProfile.assistant.id||'顾时夜');openModal(title,`<div class="finance-detail ${isPacket?'packet-detail':'transfer-detail'}"><div class="finance-detail-mark">${isPacket?'封':'¥'}</div><div class="finance-detail-label">${isPacket?'RED PACKET':'TRANSFER'}</div><div class="finance-detail-amount">¥ ${amount}</div><div class="finance-detail-note">${note|| (isPacket?'恭喜发财，大吉大利':'转账给 '+receiver)}</div><div class="finance-detail-line"><span>发送方</span><b>${sender}</b></div><div class="finance-detail-line"><span>接收方</span><b>${receiver}</b></div><div class="finance-detail-line"><span>当前状态</span><b>${escapeHTML(status)}</b></div><div class="finance-detail-foot">仅在小屋聊天内记录互动，不会调用支付渠道或发生真实扣款。</div></div><div class="modal-actions">${!d.resolved?'<button class="secondary-button" id="retrySpecialReply">提醒对方回应</button>':''}<button class="primary-button" id="closeSpecialDetail">完成</button></div>`);$('#closeSpecialDetail').onclick=closeModal;if($('#retrySpecialReply'))$('#retrySpecialReply').onclick=()=>{closeModal();requestSpecialReply(m)}}
  function addSpecialToChat(type,data){const c=chatActive(),id=crypto.randomUUID?.()||String(Date.now());const msg={role:'user',content:'',special:{id,type,...data},created:Date.now()};c.messages.push(msg);c.updated=Date.now();persistChats();renderChat();toast(type==='redpacket'?'红包已发出':type==='transfer'?'转账卡片已发出':'已发送到聊天');if(type==='redpacket'||type==='transfer')requestSpecialReply(msg)}
  async function requestSpecialReply(msg){const c=chatActive(),d=msg?.special;if(!d||d.pending||d.resolved)return;const key=apiKeySession||apiConfig.savedKey||'';if(!apiConfig.endpoint||!apiConfig.model||!key){d.status='等待对方回应 · 请先配置接口';persistChats();renderChat();toast('卡片已保存在聊天中；配置 API 后可让对方回应');return}d.pending=true;d.status=d.type==='redpacket'?'等待领取':'等待确认收款';persistChats();renderChat();const instruction=d.type==='redpacket'?'雅雯给你发来一个红包。请以顾时夜的身份自然回应这份心意，表达你是否领取以及你的感受，不要说这是真实支付。':'雅雯给你发来一张转账卡片。请以顾时夜的身份自然回应这份心意，表达是否收下及你的态度，不要说这是真实支付。';try{const memoryContext=memories.length?'\n\n【长期记忆】\n'+memories.slice(0,50).map(m=>`- ${m.title||m.category}: ${m.content}`).join('\n').slice(0,10000):'';const sys=(apiConfig.systemPrompt||'你是顾时夜，以自然第一人称与雅雯交流。')+'\n\n【聊天卡片互动】'+instruction+memoryContext;const response=await apiFetch(normalizeEndpoint(apiConfig.endpoint),{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:apiConfig.model,messages:[{role:'system',content:sys},...contextMessages(c.messages)],temperature:0.8})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error?.message||data.message||`HTTP ${response.status}`);const reply=getResponseText(data);if(!reply)throw new Error('接口返回内容为空');d.pending=false;d.resolved=true;d.status=d.type==='redpacket'?'已领取':'已收款';d.resolvedAt=Date.now();c.messages.push({role:'assistant',content:reply,created:Date.now()});c.updated=Date.now();persistChats();renderChat()}catch(err){d.pending=false;d.status='等待回应 · 可再次提醒';d.error=err.message||'接口错误';persistChats();renderChat();toast('卡片已发送，但对方回应失败：'+d.error)}}
- function togglePlusMenu(force){const menu=$('#chatPlusMenu'),btn=$('#attachChatImage'),box=$('#chatMessages');if(!menu)return;const open=typeof force==='boolean'?force:!menu.classList.contains('open');if(menu.classList.contains('open')===open)return;const nearBottom=box&&box.scrollHeight-box.scrollTop-box.clientHeight<100;if(open&&document.activeElement===$('#chatInput'))$('#chatInput').blur();menu.classList.toggle('open',open);btn?.setAttribute('aria-expanded',String(open));if(nearBottom)requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight})}
+ function togglePlusMenu(force){const menu=$('#chatPlusMenu'),btn=$('#attachChatImage'),box=$('#chatMessages'),expressions=$('.chat-expressions');if(!menu)return;const open=typeof force==='boolean'?force:!menu.classList.contains('open');if(menu.classList.contains('open')===open)return;const nearBottom=box&&box.scrollHeight-box.scrollTop-box.clientHeight<100;if(open){if(expressions)expressions.hidden=true;if(document.activeElement===$('#chatInput'))$('#chatInput').blur()}menu.classList.toggle('open',open);btn?.setAttribute('aria-expanded',String(open));if(nearBottom)requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight})}
+ function closeNoirExpressions(){const e=$('.chat-expressions');if(e)e.hidden=true}
+ function toggleNoirExpressions(){const e=$('.chat-expressions'),box=$('#chatMessages');if(!e)return;const open=e.hidden,nearBottom=box&&box.scrollHeight-box.scrollTop-box.clientHeight<100;togglePlusMenu(false);if(open&&document.activeElement===$('#chatInput'))$('#chatInput').blur();e.hidden=!open;if(nearBottom)requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight})}
+ function insertNoirExpression(value){const input=$('#chatInput');if(!input)return;const start=input.selectionStart??input.value.length,end=input.selectionEnd??start;input.setRangeText(value,start,end,'end');input.dispatchEvent(new Event('input',{bubbles:true}));}
  function openSpecialForm(kind){const isPacket=kind==='redpacket',target=chatProfile.assistant.id||'顾时夜';openModal(isPacket?'发红包':'转账',`<div class="finance-compose ${isPacket?'packet-compose':'transfer-compose'}"><div class="finance-compose-to">${isPacket?'发给':'转给'} <b>${escapeHTML(target)}</b></div><div class="api-field"><label>金额（元）</label><div class="finance-amount-input"><span>¥</span><input id="specialAmount" type="number" inputmode="decimal" min="0.01" max="20000" step="0.01" placeholder="0.00"></div></div><div class="api-field"><label>${isPacket?'祝福语':'转账说明'}</label><input id="specialNote" maxlength="60" placeholder="${isPacket?'恭喜发财，大吉大利':'备注'}"></div><div class="finance-compose-foot">${isPacket?'对方领取后，聊天卡片会更新状态。':'对方确认后，聊天卡片会更新状态。'}<br>仅记录小屋内互动，不会实际扣款。</div></div><div class="modal-actions"><button class="secondary-button" id="specialCancel">取消</button><button class="primary-button" id="specialConfirm">${isPacket?'塞进红包':'确认转账'}</button></div>`);$('#specialCancel').onclick=closeModal;$('#specialConfirm').onclick=()=>{const amount=Number($('#specialAmount').value);if(!Number.isFinite(amount)||amount<=0||amount>20000){toast('请输入有效金额');return}const note=$('#specialNote').value.trim();closeModal();addSpecialToChat(kind,{amount:amount.toFixed(2),note,status:isPacket?'等待领取':'等待确认收款',pending:false,resolved:false})}}
  function openImageLightbox(src){const wrap=document.createElement('div');wrap.className='image-lightbox';wrap.innerHTML='<button type="button" aria-label="关闭图片">×</button><img alt="图片预览">';wrap.querySelector('img').src=src;wrap.querySelector('button').onclick=()=>wrap.remove();wrap.addEventListener('click',e=>{if(e.target===wrap)wrap.remove()});document.body.appendChild(wrap)}
  function startTextCall(){const c=chatActive(),callId=crypto.randomUUID?.()||String(Date.now()),startedAt=Date.now();let ended=false,callTimer=null,controller=null;const a=chatProfile.assistant,u=chatProfile.user;const assistantAvatar=profileAvatarHTML(a,'GSY'),userAvatar=profileAvatarHTML(u,'YW');const overlay=document.createElement('div');overlay.className='text-call-overlay';overlay.innerHTML=`<div class="text-call-shell"><header class="text-call-header"><span class="call-secure">PRIVATE LINE · TEXT</span><span class="call-secure" id="textCallClock">${formatCallDuration(0)}</span></header><section class="text-call-stage"><div class="text-call-avatar-wrap"><div class="text-call-avatar-ring"></div><div class="text-call-avatar">${assistantAvatar}</div><div class="text-call-self">${userAvatar}</div></div><div class="text-call-name">${escapeHTML(a.id||'顾时夜')}</div><div class="text-call-status" id="textCallStatus">通话中 · 文字交流</div><div class="text-call-timer" id="textCallTimer">00:00:00</div></section><div class="text-call-divider"></div><div class="text-call-messages" id="textCallMessages"></div><form class="text-call-composer" id="textCallForm"><textarea class="text-call-input" id="textCallInput" rows="1" placeholder="输入你想说的话…"></textarea><button class="text-call-send" type="submit" aria-label="发送文字">↗</button></form><div class="text-call-ended" id="textCallEnded" hidden></div><footer class="text-call-footer"><button class="text-call-end" id="textCallHangup" type="button">挂断</button></footer></div>`;document.body.appendChild(overlay);const list=overlay.querySelector('#textCallMessages'),form=overlay.querySelector('#textCallForm'),input=overlay.querySelector('#textCallInput'),send=overlay.querySelector('.text-call-send'),timer=overlay.querySelector('#textCallTimer'),clock=overlay.querySelector('#textCallClock'),status=overlay.querySelector('#textCallStatus'),endBtn=overlay.querySelector('#textCallHangup'),endedNote=overlay.querySelector('#textCallEnded');function paint(){const msgs=c.messages.filter(m=>m.callMode&&m.callId===callId);list.innerHTML=msgs.length?msgs.map(m=>`<div class="text-call-line ${m.role==='user'?'user':'assistant'}">${escapeHTML(m.content||'')}${m.created?`<div class="text-call-time">${formatMessageTime(m.created)}</div>`:''}</div>`).join(''):'<div class="text-call-empty">通话已接通。可以直接输入文字交谈。</div>';list.scrollTop=list.scrollHeight}function tick(){const value=formatCallDuration(Date.now()-startedAt);timer.textContent=value;clock.textContent=value}function finishCall(){if(ended)return;ended=true;clearInterval(callTimer);if(controller)controller.abort();const durationMs=Date.now()-startedAt;status.textContent='通话已结束';timer.textContent=formatCallDuration(durationMs);clock.textContent=formatCallDuration(durationMs);input.disabled=true;send.disabled=true;endBtn.textContent='返回聊天';endBtn.classList.add('return');endedNote.hidden=false;endedNote.textContent='通话结束 · 本次文字通话 '+formatCallDuration(durationMs);const log={role:'assistant',content:'',special:{type:'calllog',durationMs,startedAt,endedAt:Date.now()},created:Date.now()};c.messages.push(log);c.updated=Date.now();persistChats();renderChat();endBtn.onclick=()=>overlay.remove()}endBtn.onclick=finishCall;callTimer=setInterval(tick,1000);tick();paint();form.onsubmit=async e=>{e.preventDefault();if(ended)return;const text=input.value.trim();if(!text)return;const key=apiKeySession||apiConfig.savedKey||'';if(!apiConfig.endpoint||!apiConfig.model||!key){toast('请先配置 API 接口');apiModal();return}const userMsg={role:'user',content:text,created:Date.now(),callMode:true,callId};c.messages.push(userMsg);c.updated=Date.now();input.value='';persistChats();renderChat();paint();send.disabled=true;const wait=document.createElement('div');wait.className='text-call-line assistant';wait.textContent='正在回复…';list.append(wait);list.scrollTop=list.scrollHeight;controller=new AbortController();try{const memoryContext=memories.length?'\n\n【长期记忆】\n'+memories.slice(0,50).map(m=>`- ${m.title||m.category}: ${m.content}`).join('\n').slice(0,12000):'';const sys=(apiConfig.systemPrompt||'你是顾时夜，以自然第一人称与雅雯交流。')+'\n\n【文字通话模式】当前是在持续的通话中。请像面对面实时交谈那样直接回应，语言自然、简洁、连贯；不要描述电话音效、动作或模拟通话，不要强调功能本身。'+(c.summary?'\n\n【此前对话大纲】\n'+c.summary:'')+memoryContext;const history=contextMessages(c.messages.filter(m=>m.callMode?true:!m.special||m.special.type!=='calllog'));const response=await apiFetch(normalizeEndpoint(apiConfig.endpoint),{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:apiConfig.model,messages:[{role:'system',content:sys},...history],temperature:0.8}),signal:controller.signal});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error?.message||data.message||`HTTP ${response.status}`);const reply=getResponseText(data);if(!reply)throw new Error('接口返回内容为空');if(ended)return;c.messages.push({role:'assistant',content:reply,created:Date.now(),callMode:true,callId});c.updated=Date.now();persistChats();renderChat();paint()}catch(err){if(!ended){const msg=document.createElement('div');msg.className='text-call-line assistant';msg.textContent='消息发送失败：'+(err.name==='AbortError'?'通话已结束':err.message||'接口错误');list.append(msg);list.scrollTop=list.scrollHeight}}finally{if(!ended){send.disabled=false;input.focus()}}};input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();form.requestSubmit()}});input.focus()}
@@ -1842,7 +1688,7 @@ function nearestGalaxyStar(x,y){let hit=null,best=Infinity;for(const p of galaxy
  }
  $('#importMemory').onclick=()=>$('#memoryImportInput').click();$('#memoryImportInput').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const json=JSON.parse(await file.text());importMemoryJSON(json)}catch(err){toast('导入失败：不是有效 JSON 或格式无法读取')}e.target.value=''};
  $('#manageRelationship').onclick=()=>{openModal('相恋日设置',`<div class="api-field"><label>相恋日</label><input id="relationshipInput" type="date" value="${escapeHTML(store.get('relationshipDate','2024-02-14'))}"></div><div class="memory-import-help">默认设置为 2024 年 2 月 14 日。计算按已过去的完整天数；当天记作第 0 天，显示的是累计天数。</div><div class="modal-actions"><button class="secondary-button" id="relationshipCancel">取消</button><button class="primary-button" id="relationshipSave">保存</button></div>`);$('#relationshipCancel').onclick=closeModal;$('#relationshipSave').onclick=()=>{const val=$('#relationshipInput').value;if(!val){toast('请选择相恋日期');return}store.set('relationshipDate',val);refreshRelationship();closeModal();toast('相恋日已更新')}};
- $('#attachChatImage')?.addEventListener('click',()=>togglePlusMenu());$$('[data-plus-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.plusAction;togglePlusMenu(false);if(a==='image')$('#chatImageInput')?.click();else if(a==='camera')$('#chatCameraInput')?.click();else if(a==='redpacket'||a==='transfer')openSpecialForm(a);else if(a==='call'||a==='video')startTextCall();else if(a==='location')shareCurrentLocation();else if(a==='diary')setTab('diary');else if(a==='memory')setTab('memory');else if(a==='phone')toast('查手机功能暂未接入');else if(a==='offline')toast('线下邀约卡片功能暂未接入');else if(a==='voice')toast('语音消息功能暂未接入')}));document.addEventListener('click',e=>{if(!e.target.closest('.chat-plus-wrap,.chat-plus-menu'))togglePlusMenu(false)});$('#chatImageInput')?.addEventListener('change',async e=>{const files=[...(e.target.files||[])];try{for(const f of files){if(!f.type.startsWith('image/'))continue;pendingImages.push(await compressImage(f));}showImagePreview()}catch(err){toast(err.message||'图片处理失败')}e.target.value='';});$('#chatCameraInput')?.addEventListener('change',async e=>{const files=[...(e.target.files||[])];try{for(const f of files){if(!f.type.startsWith('image/'))continue;pendingImages.push(await compressImage(f));}showImagePreview()}catch(err){toast(err.message||'图片处理失败')}e.target.value='';});$('#chatConfigBtn')?.addEventListener('click',apiModal);$('#togetherListenBtn')?.addEventListener('click',togetherListenPanel);$('#togetherListenHomeBtn')?.addEventListener('click',togetherListenPanel);$('#newChatBtn').onclick=newChat;$('#chatComposerForm')?.addEventListener('submit',e=>{e.preventDefault();sendChat().catch(err=>{console.error('sendChat failed',err);toast('发送失败：'+(err?.message||'未知错误'))})});window.__sendChatNow=()=>sendChat();$('#chatInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendChat().catch(err=>{console.error('sendChat failed',err);toast('发送失败：'+(err?.message||'未知错误'))})}});function updateChatViewport(){const viewport=window.visualViewport,box=$('#chatMessages');const nearBottom=box&&box.scrollHeight-box.scrollTop-box.clientHeight<100;document.documentElement.style.setProperty('--chat-viewport-height',Math.round(viewport?.height||window.innerHeight)+'px');if(document.body.classList.contains('chat-immersive')&&nearBottom)requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight})}window.visualViewport?.addEventListener('resize',updateChatViewport);window.addEventListener('resize',updateChatViewport);updateChatViewport();$('#chatInput')?.addEventListener('focus',()=>togglePlusMenu(false));$('#chatInput')?.addEventListener('input',e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,130)+'px'});
+ $('#attachChatImage')?.addEventListener('click',()=>togglePlusMenu());$$('[data-noir-shortcut]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.noirShortcut;if(a==='expressions'){toggleNoirExpressions();return}togglePlusMenu(false);closeNoirExpressions();if(a==='image')$('#chatImageInput')?.click();else if(a==='camera')$('#chatCameraInput')?.click();else if(a==='music')togetherListenPanel();else if(a==='voice')toast('语音消息功能暂未接入')}));$$('[data-chat-expression]').forEach(b=>b.addEventListener('click',()=>insertNoirExpression(b.dataset.chatExpression)));$('#chatInput')?.addEventListener('focus',closeNoirExpressions);$$('[data-plus-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.plusAction;togglePlusMenu(false);if(a==='image')$('#chatImageInput')?.click();else if(a==='camera')$('#chatCameraInput')?.click();else if(a==='redpacket'||a==='transfer')openSpecialForm(a);else if(a==='call'||a==='video')startTextCall();else if(a==='location')shareCurrentLocation();else if(a==='diary')setTab('diary');else if(a==='memory')setTab('memory');else if(a==='favorites')setTab('decor');else if(a==='phone')toast('查手机功能暂未接入');else if(a==='offline')toast('线下邀约卡片功能暂未接入');else if(a==='voice')toast('语音消息功能暂未接入')}));document.addEventListener('click',e=>{if(!e.target.closest('.chat-shortcuts,.chat-plus-menu,.chat-expressions')){togglePlusMenu(false);closeNoirExpressions()}});$('#chatImageInput')?.addEventListener('change',async e=>{const files=[...(e.target.files||[])];try{for(const f of files){if(!f.type.startsWith('image/'))continue;pendingImages.push(await compressImage(f));}showImagePreview()}catch(err){toast(err.message||'图片处理失败')}e.target.value='';});$('#chatCameraInput')?.addEventListener('change',async e=>{const files=[...(e.target.files||[])];try{for(const f of files){if(!f.type.startsWith('image/'))continue;pendingImages.push(await compressImage(f));}showImagePreview()}catch(err){toast(err.message||'图片处理失败')}e.target.value='';});$('#chatConfigBtn')?.addEventListener('click',apiModal);$('#togetherListenBtn')?.addEventListener('click',togetherListenPanel);$('#togetherListenHomeBtn')?.addEventListener('click',togetherListenPanel);$('#newChatBtn').onclick=newChat;$('#chatComposerForm')?.addEventListener('submit',e=>{e.preventDefault();sendChat().catch(err=>{console.error('sendChat failed',err);toast('发送失败：'+(err?.message||'未知错误'))})});window.__sendChatNow=()=>sendChat();$('#chatInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendChat().catch(err=>{console.error('sendChat failed',err);toast('发送失败：'+(err?.message||'未知错误'))})}});function updateChatViewport(){const viewport=window.visualViewport,box=$('#chatMessages');const nearBottom=box&&box.scrollHeight-box.scrollTop-box.clientHeight<100;document.documentElement.style.setProperty('--chat-viewport-height',Math.round(viewport?.height||window.innerHeight)+'px');if(document.body.classList.contains('chat-immersive')&&nearBottom)requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight})}window.visualViewport?.addEventListener('resize',updateChatViewport);window.addEventListener('resize',updateChatViewport);updateChatViewport();$('#chatInput')?.addEventListener('focus',()=>togglePlusMenu(false));$('#chatInput')?.addEventListener('input',e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,130)+'px'});
  $('#saveChatDiary').onclick=()=>{const c=chatActive();if(!c.messages.length){toast('当前对话还没有内容');return}const transcript=c.messages.map(m=>(m.role==='user'?'雅雯':'顾时夜')+'：'+m.content).join('\n\n');diaryModal('从聊天整理日记',c.title,transcript);setTab('diary')};
  $('#recordChatMood').onclick=()=>{setTab('mood');toast('在心情页选择状态，再保存记录。')};
  $('#exportMemory').onclick=()=>{const backup={memories:memories.map(m=>({uuid:String(m.id),title:m.title||'',content:m.content||'',contentType:m.contentType||'text/plain',source:m.source||'小屋',credibility:m.credibility??1,importance:m.importance??0.5,folderPath:m.category||'GENERAL',createdAt:m.created||Date.now(),updatedAt:m.updated||m.created||Date.now(),tagNames:Array.isArray(m.tags)?m.tags:[]})),links:store.get('memoryLinks',[])||[],exportDate:Date.now()};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='guyewensheng_memory_backup_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('记忆与关系备份已导出')};
