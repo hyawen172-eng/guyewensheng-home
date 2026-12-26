@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101117">
-<meta name="gyw-version" content="51">
+<meta name="gyw-version" content="52">
 <meta name="color-scheme" content="dark">
 <title>顾夜雯声小家 · A Place for Us</title>
 <style>
@@ -1207,6 +1207,59 @@ body.chat-immersive #view-chat .chat-row.user .chat-bubble{background:#aebddc!im
 body.chat-immersive #view-chat .chat-row.assistant .chat-bubble{background:#30394e!important;color:#eef3ff!important}
 .together-panel .binary-system .together-vinyl{background:radial-gradient(circle at 35% 30%,#f7faff,#b9c9e9 55%,#67789f)!important;border-color:#edf4ff!important;box-shadow:0 0 30px #dbe7ff99,0 0 70px #a9c2ff44!important}
 @media(max-width:370px){#view-home .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V52 — selected silver moon home, layout rebuild */
+:root{--bg:#111525;--bg2:#1a2033;--panel:#242b40;--panel2:#303950;--line:#dce6ff32;--line2:#e3edff66;--text:#f3f5ff;--muted:#bbc6df;--muted2:#a0acc8}
+body:not(.chat-immersive) .app{padding-inline:14px}
+body:not(.chat-immersive) .topbar{padding:35px 0 12px!important;justify-content:center;min-height:120px}
+body:not(.chat-immersive) .brand{flex-direction:column;gap:5px;text-align:center}
+body:not(.chat-immersive) .brand-mark.moon-mark{width:38px;height:38px;background:transparent!important;border:0;box-shadow:0 0 18px #e0eaff33;color:#eef3ff!important;padding:5px}
+body:not(.chat-immersive) .brand-name{font-size:24px;letter-spacing:.14em;font-family:"Songti SC","Noto Serif SC",serif}
+body:not(.chat-immersive) .brand-sub{font-family:Georgia,serif;font-style:italic;font-size:10px;letter-spacing:.12em;color:#c9d4ef}
+body:not(.chat-immersive) .top-date{position:absolute;left:4px;bottom:15px;font-size:8px;max-width:60px;text-align:left}
+body:not(.chat-immersive) .top-date b{font-size:11px}
+#view-home .lunar-home-hero{margin-top:0;overflow:visible;border-radius:22px;background:transparent;box-shadow:0 0 25px #b9caff25}
+#view-home .scene{overflow:hidden;border-radius:21px 21px 0 0;min-height:290px;aspect-ratio:1.35!important}
+#view-home .scene-stamp,#view-home .scene-caption,#view-home .scene-index{display:none}
+#view-home .scene .relationship-panel{position:absolute;z-index:8;bottom:12px;left:12px;width:164px;padding:10px 12px;margin:0;border-radius:14px;background:#232b44b8!important;backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 #fff5,0 0 15px #dbe6ff30!important}
+#view-home .relationship-panel .panel-head{margin:0;gap:4px}
+#view-home .relationship-panel .eyebrow,#view-home .relationship-panel .anniversary-name,#view-home .relationship-panel .anniversary-note{display:none}
+#view-home .relationship-panel .panel-title{font-size:13px;margin:0}
+#view-home .relationship-panel .text-button{font-size:9px;padding:4px}
+#view-home .relationship-panel .anniversary{padding:0;text-align:left;background:none!important;border:0!important;box-shadow:none!important}
+#view-home .relationship-panel .anniversary-days{font-size:27px;display:inline-block;margin:5px 4px 0 0}
+#view-home .relationship-panel .anniversary-unit{display:inline;font-size:8px}
+#view-home .relationship-panel .anniversary-date{margin:5px 0 0;color:#d4ddf6;font-size:10px}
+#view-home .hero-info{padding:10px 13px;border-radius:0 0 21px 21px;text-align:center}
+#view-home .hero-info .hero-title,#view-home .hero-info .hero-desc,#view-home .hero-rule,#view-home .hero-date{display:none}
+#view-home .home-chat-entry{margin:0;background:linear-gradient(125deg,#bfcdec30,#7787ad30)!important;border-color:#dfebff55!important;color:#eff4ff!important;padding:9px 12px}
+#view-home .home-now{margin-top:12px;padding:13px}
+#view-home .home-now-head{margin-bottom:8px}
+#view-home .home-now-avatar{width:54px;height:54px;box-shadow:0 0 0 3px #cbd8fb22,0 0 14px #dbe6ff55;border-color:#eff4ff}
+#view-home .home-now-quote{margin:8px 0 0;padding-top:8px;font-size:13px}
+#view-home .home-now-nav button{background:#2c354d9c;border-color:#dce7ff44;color:#e4ecff}
+.moon-launcher{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;margin:19px 0 16px;padding:15px 5px 12px;border-block:1px solid #dce7ff40}
+.moon-tile{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;border:0;background:none;padding:0;color:#eef3ff;font-size:11px;white-space:nowrap;cursor:pointer}
+.moon-tile-icon{display:grid;place-items:center;width:100%;max-width:78px;height:55px;position:relative;border-radius:17px;border:1px solid #e4edff8c;background:radial-gradient(ellipse at 30% 0,#e5edff33,transparent 70%),linear-gradient(145deg,#53617c66,#222a40a8);box-shadow:inset 0 0 13px #dce7ff25,0 0 13px #c7d6ff28}
+.moon-tile-icon:before{content:"✧";position:absolute;top:-11px;left:calc(50% - 6px);color:#fff;text-shadow:0 0 9px #e9f1ff;font-size:16px}
+.moon-tile-icon .icon{width:27px;height:27px;filter:drop-shadow(0 0 5px #cddcff)}
+.moon-recent{padding:13px;border:1px solid #dce7ff55;border-radius:18px;background:#2630489c;box-shadow:inset 0 1px 0 #fff3,0 0 16px #c9d9ff20;margin:12px 0}
+.moon-recent .panel-head{margin-bottom:9px}
+.moon-recent-link{display:flex;align-items:center;gap:11px;text-align:left;width:100%;background:none;border:0;color:#eef3ff;padding:5px 0}
+.moon-recent-link>span:nth-child(2){flex:1;min-width:0}
+.moon-recent-link strong,.moon-recent-link small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.moon-recent-link small{font-size:11px;color:#bbc7e3;margin-top:5px}
+.moon-recent-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #e3edff80;box-shadow:0 0 10px #dce7ff40;font-size:24px;overflow:hidden}
+.moon-recent-avatar img{width:100%;height:100%;object-fit:cover}
+.bottom-nav{grid-template-columns:repeat(7,minmax(0,1fr));border-radius:22px;background:#252d43e8!important}
+.nav-item.active{position:relative;color:#fff!important;text-shadow:0 0 8px #dce7ff}
+.nav-item.active:after{content:"✦";position:absolute;bottom:0;font-size:8px;color:#fff;text-shadow:0 0 10px #fff}
+body.chat-immersive #view-chat{--mq-bg:#151b2c;--mq-chrome:#252e43;--mq-panel:#303b53;--mq-out:#b4c4e4;--mq-in:#333d54;--paper:#151b2c;--sheet:#252e43}
+body.chat-immersive #view-chat .chat-plus-menu{background:#303b53da!important;backdrop-filter:blur(18px)}
+.together-panel,.together-panel .together-player-screen{background:#151b2d!important}
+.together-panel .luna-card,.together-panel .luna-settings{background:linear-gradient(145deg,#53617d55,#1e263ce8)!important;border-color:#dce7ff44!important}
+.together-panel .player-transport .player-play-button{background:radial-gradient(circle at 30% 20%,#f4f7ff,#b6c6e6 60%,#7b8cb6)!important;color:#18223b!important;border-color:#e9f1ff!important}
+@media(max-width:360px){.moon-tile{font-size:10px}.moon-tile-icon{height:48px}.brand-name{font-size:20px!important}}
 </style>
 <meta name="app-build" content="v50-lunar-glass">
 <meta name="referrer" content="no-referrer"></head>
@@ -1259,19 +1312,16 @@ body.chat-immersive #view-chat .chat-row.assistant .chat-bubble{background:#3039
 
  <main>
   <section class="view active" id="view-home">
-   <div class="kicker">OUR PRIVATE RESIDENCE</div>
-   <div class="page-heading">留一处，只给我们。</div>
-   <div class="page-sub">不必喧闹。时间会替我们记得。</div>
-   <article class="hero">
+   <article class="hero lunar-home-hero">
     <div class="scene" id="roomScene">
      <div class="stars"></div><div class="window-frame"></div><div class="moon"></div><div class="curtain left"></div><div class="curtain right"></div><div class="sill"></div><div class="floor-glow"></div><div class="plant"></div><div class="sofa"></div><div class="cushion a"></div><div class="cushion b"></div><div class="lamp"><div class="lamp-shade"></div><div class="lamp-stem"></div><div class="lamp-base"></div></div>
      <div class="scene-stamp"><span class="stamp-dot"></span> A QUIET PLACE TO RETURN</div><div class="scene-caption">NIGHT · HOME · US</div><div class="scene-index">NO. 001</div>
-    </div>
+    <section class="panel relationship-panel"><div class="panel-head"><div><div class="eyebrow">SINCE 2024 · 02 · 14</div><div class="panel-title">相恋日</div></div><button class="text-button" id="manageRelationship">日期设置　↗</button></div><div class="anniversary relationship-card"><div class="anniversary-name">顾时夜 × 雅雯</div><div class="anniversary-days" id="relationshipDays">1015</div><div class="anniversary-unit">DAYS TOGETHER</div><div class="anniversary-date" id="relationshipDate">2024 / 02 / 14</div><div class="anniversary-note">从相遇那天开始，时间有了共同的方向。</div></div></section></div>
     <div class="hero-info"><div class="hero-date" id="heroDate">2026 / 11 / 19</div><h1 class="hero-title">顾夜雯声小家</h1><div class="hero-desc">顾时夜 <em>×</em> 雅雯 · 我们的私人空间</div><div class="hero-rule"></div><button class="home-chat-entry" type="button" data-go="chat"><span>回到我们的通讯<small>GU SHIYE · YA WEN</small></span><span aria-hidden="true">↗</span></button></div>
    </article>
    <nav class="home-now-nav" aria-label="小屋实时导航"><button type="button" data-home-now="location"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>定位</button><button type="button" data-home-now="activity"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>四哥此刻</button><button type="button" data-home-now="quote"><svg viewBox="0 0 24 24"><path d="M12 20S3 14 3 8a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 6-9 12-9 12Z"/></svg>此刻情话</button></nav>
 <section class="home-now" id="homeNowCard" aria-label="此刻的小屋"><div class="home-now-head"><span class="home-now-kicker">THIS MOMENT · GSY</span><time class="home-now-clock" id="homeNowClock">--:--</time></div><div class="home-now-person" id="homeNowActivity"><span class="home-now-avatar" id="homeNowAvatar">GSY</span><div><div class="home-now-title" id="homeNowTitle">顾时夜 · 此刻</div><div class="home-now-sub" id="homeNowSub">正在读取本地时间</div></div></div><div class="home-now-quote" id="homeNowQuote"></div><div class="home-now-location" id="homeNowLocation"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><div class="home-now-location-copy"><strong>雅雯的位置</strong><span id="homeLocationText">尚未授权定位</span> <a id="homeLocationMap" hidden target="_blank" rel="noopener noreferrer">地图</a></div><button type="button" id="homeLocateBtn">获取位置</button></div><div class="home-now-note">日常与情话按设备时间模拟生成；定位仅在你点击授权时读取，不自动上传或发送聊天。</div></section>
-   <section class="stats" aria-label="小屋记录统计">
+   <section class="moon-launcher" aria-label="小屋功能"><button type="button" class="moon-tile" data-go="chat"><span class="moon-tile-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3A7.5 7.5 0 1 1 20 11.5Z"/></svg></span><span>通讯</span></button><button type="button" class="moon-tile" data-go="memory"><span class="moon-tile-icon"><svg class="icon"><use href="#i-spark"/></svg></span><span>记忆库</span></button><button type="button" class="moon-tile" onclick="document.getElementById('contactProfileBtn').click()"><span class="moon-tile-icon"><svg class="icon"><use href="#i-mood"/></svg></span><span>资料卡</span></button><button type="button" class="moon-tile" data-go="diary"><span class="moon-tile-icon"><svg class="icon"><use href="#i-book"/></svg></span><span>顾时夜日记</span></button><button type="button" class="moon-tile" onclick="document.getElementById('togetherListenHomeBtn').click()"><span class="moon-tile-icon"><svg class="icon"><use href="#i-moon"/></svg></span><span>一起听</span></button><button type="button" class="moon-tile" data-go="mood"><span class="moon-tile-icon"><svg class="icon"><use href="#i-mood"/></svg></span><span>心情</span></button><button type="button" class="moon-tile" data-go="album"><span class="moon-tile-icon"><svg class="icon"><use href="#i-image"/></svg></span><span>相册</span></button><button type="button" class="moon-tile" data-go="decor"><span class="moon-tile-icon"><svg class="icon"><use href="#i-chair"/></svg></span><span>小屋设置</span></button></section><section class="moon-recent"><div class="panel-head"><div class="panel-title">最近聊天</div><button type="button" class="text-button" data-go="chat">查看更多 ›</button></div><button type="button" class="moon-recent-link" data-go="chat"><span class="moon-recent-avatar">☾</span><span><strong>顾时夜</strong><small id="moonRecentText">打开我们的通讯</small></span><span>›</span></button></section><section class="stats" aria-label="小屋记录统计">
     <div class="stat"><div class="stat-number" id="diaryCount">0</div><div class="stat-label">篇日记</div></div>
     <div class="stat"><div class="stat-number" id="photoCount">0</div><div class="stat-label">张相片</div></div>
     <div class="stat"><div class="stat-number" id="itemCount">0</div><div class="stat-label">件小物</div></div>
@@ -1285,7 +1335,7 @@ body.chat-immersive #view-chat .chat-row.assistant .chat-bubble{background:#3039
     <div class="panel-head"><div><div class="eyebrow">NEXT SPECIAL DAY</div><div class="panel-title">纪念日倒计时</div></div><button class="text-button" id="manageAnniversary">设置日期　↗</button></div>
     <div class="anniversary"><div class="anniversary-mark"><svg class="icon"><use href="#i-spark"/></svg></div><div class="anniversary-name" id="specialName">我们的纪念日</div><div class="anniversary-days" id="daysLeft">—</div><div class="anniversary-unit" id="countUnit">设置日期后开始计算</div><div class="anniversary-date" id="specialDate">DATE · NOT SET</div><div class="anniversary-note" id="anniversaryNote">重要的日子，值得被认真记下。</div></div>
    </section>
-   <section class="panel relationship-panel"><div class="panel-head"><div><div class="eyebrow">SINCE 2024 · 02 · 14</div><div class="panel-title">相恋日</div></div><button class="text-button" id="manageRelationship">日期设置　↗</button></div><div class="anniversary relationship-card"><div class="anniversary-name">顾时夜 × 雅雯</div><div class="anniversary-days" id="relationshipDays">1015</div><div class="anniversary-unit">DAYS TOGETHER</div><div class="anniversary-date" id="relationshipDate">2024 / 02 / 14</div><div class="anniversary-note">从相遇那天开始，时间有了共同的方向。</div></div></section>
+   
    <section class="panel"><div class="panel-head"><div><div class="eyebrow">LITTLE MOMENTS</div><div class="panel-title">把生活收进来</div></div><span class="eyebrow">01 / 04</span></div>
     <div class="quick-grid">
      <button class="quick-card" data-go="diary"><div class="quick-icon"><svg class="icon"><use href="#i-book"/></svg></div><div class="quick-name">写一篇日记</div><div class="quick-hint">把今天留住</div></button>
