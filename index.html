@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101117">
-<meta name="gyw-version" content="43">
+<meta name="gyw-version" content="44">
 <meta name="color-scheme" content="dark">
 <title>顾夜雯声小家 · A Place for Us</title>
 <style>
@@ -1026,6 +1026,60 @@ body.chat-immersive #view-chat .chat-plus-menu button[data-plus-action="phone"]{
 @media(max-height:520px){body.chat-immersive #view-chat .chat-plus-menu{max-height:28dvh!important;padding-block:7px!important;gap:7px!important}}
 @media(prefers-reduced-motion:reduce){body.chat-immersive #view-chat .attach-button svg{transition:none}}
 
+
+/* V44 — WeChat layout: explicit grid placement defeats legacy flex order. */
+body.chat-immersive #view-chat{
+ --paper:#111111;--sheet:#191919;--ink:#ededed;--ink-soft:#a1a1a1;--incoming:#2b2b2b;--outgoing:#95ec69;--ink-light:#172414;
+ background:var(--paper)!important;color-scheme:dark;
+}
+body.chat-immersive #view-chat .chat-shell{
+ display:flex!important;flex-direction:column!important;grid-template-rows:none!important;
+ height:100%!important;min-height:0!important;overflow:hidden!important;
+}
+body.chat-immersive #view-chat .chat-shell>.chat-head{
+ order:0!important;flex:0 0 auto!important;position:relative!important;
+}
+body.chat-immersive #view-chat .chat-shell>#chatMessages{
+ order:1!important;flex:1 1 0px!important;min-height:0!important;overflow-y:auto!important;
+ padding:15px 12px 18px!important;gap:12px;
+}
+body.chat-immersive #view-chat .chat-shell>.chat-bottom{
+ order:2!important;flex:0 0 auto!important;display:flex!important;flex-direction:column!important;
+ position:relative!important;inset:auto!important;width:100%!important;max-height:none!important;
+ margin:0!important;min-height:0!important;background:#191919!important;
+ padding:0 0 env(safe-area-inset-bottom)!important;
+}
+body.chat-immersive #view-chat .chat-bottom>#chatImagePreview{order:0!important;flex:0 0 auto!important}
+body.chat-immersive #view-chat .chat-bottom>#chatComposerForm{
+ order:1!important;flex:0 0 auto!important;position:relative!important;inset:auto!important;
+ display:flex!important;align-items:center!important;min-height:57px!important;
+ padding:8px 10px!important;background:#191919!important;border-top:1px solid #ffffff0b!important;
+}
+body.chat-immersive #view-chat .chat-bottom>#chatPlusMenu{
+ order:2!important;position:relative!important;inset:auto!important;flex:0 0 auto!important;
+ max-height:min(35dvh,260px)!important;overflow-y:auto!important;background:#202020!important;
+ padding:15px 10px 16px!important;gap:14px 6px!important;
+}
+body.chat-immersive #view-chat #chatPlusMenu:not(.open){display:none!important}
+body.chat-immersive #view-chat #chatPlusMenu.open{display:grid!important}
+body.chat-immersive #view-chat .chat-row{align-items:flex-start;gap:10px}
+body.chat-immersive #view-chat .chat-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:6px;background:#333}
+body.chat-immersive #view-chat .chat-row .chat-bubble{font-size:15px;line-height:1.55;padding:9px 12px;max-width:calc(100% - 62px);overflow:visible;border-radius:7px!important}
+body.chat-immersive #view-chat .chat-row .chat-bubble::before{content:""!important;position:absolute;top:12px;border:6px solid transparent}
+body.chat-immersive #view-chat .chat-row.user .chat-bubble::before{right:-11px;border-left-color:var(--outgoing)}
+body.chat-immersive #view-chat .chat-row.assistant .chat-bubble::before{left:-11px;border-right-color:var(--incoming)}
+body.chat-immersive #view-chat .chat-time-separator{color:#858585}
+body.chat-immersive #view-chat .chat-input{background:#2b2b2b!important;color:#eee;border-radius:6px!important;font-size:16px;min-height:40px;line-height:20px;padding:10px}
+body.chat-immersive #view-chat .chat-input:focus{background:#303030!important}
+body.chat-immersive #view-chat .chat-send{background:#07c160!important;color:white!important;border-radius:6px!important;width:54px!important;min-width:54px!important;flex-basis:54px!important;font-size:14px}
+body.chat-immersive #view-chat .chat-plus-wrap{order:3!important}
+body.chat-immersive #view-chat .attach-button{color:#eee}
+body.chat-immersive #view-chat .chat-plus-menu .feature-art{background:transparent!important;color:#dedede!important;border:0!important;box-shadow:none!important}
+body.chat-immersive #view-chat .chat-plus-menu .feature-label{color:#aaa!important}
+body.chat-immersive #view-chat .contact-signature{color:#999}
+body.chat-immersive #view-chat .chat-release{font-size:9px;color:#929292;margin-left:4px}
+@media(max-height:480px){body.chat-immersive #view-chat .chat-bottom>#chatPlusMenu{max-height:27dvh!important}}
+
 </style>
 <meta name="app-build" content="v26-moon-splash-netease-account">
 <meta name="referrer" content="no-referrer"></head>
@@ -1192,9 +1246,9 @@ body.chat-immersive #view-chat .chat-plus-menu button[data-plus-action="phone"]{
   <section class="view" id="view-chat">
    
    <div class="chat-shell">
-    <div class="chat-head"><button class="chat-back" type="button" data-go="home" aria-label="返回小屋" title="返回小屋"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="contact-summary" id="contactProfileBtn" aria-label="编辑联系人资料"><span class="contact-avatar" id="contactAvatar">GSY</span><span class="contact-copy"><span class="chat-head-title" id="contactDisplayName">顾时夜</span><span class="chat-head-sub" id="chatModelLabel">API 尚未配置</span><span class="contact-signature" id="contactSignature">不必担心，交给我。</span></span></button><div class="chat-actions"><button class="chat-action" id="togetherListenBtn">♫ 一起听</button><button class="chat-action" id="newChatBtn" type="button" aria-label="新对话" title="新对话">＋</button><button class="chat-drawer-trigger" id="chatDrawerBtn" type="button" aria-label="聊天详情与工具" title="聊天详情与工具"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button></div></div>
+    <div class="chat-head"><button class="chat-back" type="button" data-go="home" aria-label="返回小屋" title="返回小屋"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="contact-summary" id="contactProfileBtn" aria-label="编辑联系人资料"><span class="contact-avatar" id="contactAvatar">GSY</span><span class="contact-copy"><span class="chat-head-title" id="contactDisplayName">顾时夜</span><span class="chat-release">V44</span><span class="chat-head-sub" id="chatModelLabel">API 尚未配置</span><span class="contact-signature" id="contactSignature">不必担心，交给我。</span></span></button><div class="chat-actions"><button class="chat-action" id="togetherListenBtn">♫ 一起听</button><button class="chat-action" id="newChatBtn" type="button" aria-label="新对话" title="新对话">＋</button><button class="chat-drawer-trigger" id="chatDrawerBtn" type="button" aria-label="聊天详情与工具" title="聊天详情与工具"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button></div></div>
     <div class="chat-messages" id="chatMessages"><div class="chat-empty">把这里当作可以随时回来的地方。<br>配置接口后，就能开始聊天。</div></div>
-    <div class="chat-bottom"><div id="chatImagePreview" class="chat-image-preview"></div><form class="chat-composer" id="chatComposerForm" autocomplete="off"><div class="chat-plus-wrap"><button type="button" class="attach-button" id="attachChatImage" aria-label="聊天功能" aria-controls="chatPlusMenu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><input type="file" id="chatImageInput" accept="image/*" multiple hidden><input type="file" id="chatCameraInput" accept="image/*" capture="environment" hidden><textarea class="chat-input" id="chatInput" rows="1" placeholder="说点什么……"></textarea><button type="submit" class="chat-send" id="chatSend" aria-label="发送消息" title="发送消息"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></form><div class="chat-plus-menu" id="chatPlusMenu">
+    <div class="chat-bottom"><div id="chatImagePreview" class="chat-image-preview"></div><form class="chat-composer" id="chatComposerForm" autocomplete="off"><div class="chat-plus-wrap"><button type="button" class="attach-button" id="attachChatImage" aria-label="聊天功能" aria-controls="chatPlusMenu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></button></div><input type="file" id="chatImageInput" accept="image/*" multiple hidden><input type="file" id="chatCameraInput" accept="image/*" capture="environment" hidden><textarea class="chat-input" id="chatInput" rows="1" placeholder="说点什么……"></textarea><button type="submit" class="chat-send" id="chatSend" aria-label="发送消息" title="发送消息">发送</button></form><div class="chat-plus-menu" id="chatPlusMenu">
 <button type="button" data-plus-action="image"><span class="feature-art"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.7"/><path d="m4 17 5-5 3 3 3-4 5 6"/></svg></span><span class="feature-label">图片</span></button>
 <button type="button" data-plus-action="camera"><span class="feature-art"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13" r="4"/></svg></span><span class="feature-label">拍照</span></button>
 <button type="button" data-plus-action="voice"><span class="feature-art"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></span><span class="feature-label">语音</span></button>
