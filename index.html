@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101117">
-<meta name="gyw-version" content="46">
+<meta name="gyw-version" content="47">
 <meta name="color-scheme" content="dark">
 <title>顾夜雯声小家 · A Place for Us</title>
 <style>
@@ -995,8 +995,54 @@ body.chat-immersive #view-chat .chat-messages>.chat-bubble.assistant{background:
 .home-now-nav svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}
 .home-now-note{font-size:9px;color:#938472;line-height:1.6;margin-top:9px}
 
+
+/* V47 — AUREL glass drawer; visual changes only */
+#chatToolsDrawer{--glass-gold:#d6bb8d;--glass-text:#f2e9dc;--glass-muted:#b5aa9c;--glass-line:rgba(220,194,151,.15)}
+#chatToolsDrawer .drawer-scrim{background:rgba(0,0,0,.30)!important}
+#chatToolsDrawer .drawer-panel{width:min(90vw,420px)!important;background:linear-gradient(145deg,rgba(38,34,31,.89),rgba(16,16,19,.91))!important;border-right:1px solid var(--glass-line)!important;box-shadow:18px 0 60px #0005!important;backdrop-filter:blur(24px) saturate(125%);-webkit-backdrop-filter:blur(24px) saturate(125%);padding-inline:15px!important;color:var(--glass-text);scrollbar-width:thin;scrollbar-color:#a98b6244 transparent}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#chatToolsDrawer .drawer-panel{background:#201d1d!important}}
+#chatToolsDrawer .drawer-head{padding:12px 0 18px;border-color:var(--glass-line);gap:12px}
+#chatToolsDrawer .drawer-title{color:#e9d7ba;font-size:17px;line-height:1.5;letter-spacing:.09em;font-weight:500}
+#chatToolsDrawer .drawer-title small{display:block;font-size:9px;color:#aa9678;letter-spacing:.17em;margin-top:3px}
+#chatToolsDrawer .drawer-close{width:36px;height:36px;flex:none;background:#ffffff08;border:1px solid var(--glass-line);color:var(--glass-gold);border-radius:50%}
+#chatToolsDrawer .drawer-chat-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 12px}
+#chatToolsDrawer .drawer-chat-shortcuts button{display:flex;justify-content:center;align-items:center;gap:8px;padding:13px 6px;border:1px solid #d5b17d40;border-radius:13px;background:linear-gradient(135deg,#d7bb9124,#d7bb9109);color:#ecd6b5;font-size:13px;cursor:pointer}
+#chatToolsDrawer .drawer-nav{gap:8px;margin:0 0 15px}
+#chatToolsDrawer .drawer-nav button{min-height:45px;padding:10px 3px;border:1px solid #f1d5aa13;background:#ffffff06;border-radius:12px;color:#e0d4c3;font-size:11px;letter-spacing:0;cursor:pointer}
+#chatToolsDrawer button:active{filter:brightness(1.25)}
+#chatToolsDrawer .chat-aux details{border:1px solid var(--glass-line)!important;background:#ffffff04!important;border-radius:16px!important;margin:10px 0;box-shadow:none!important;overflow:hidden}
+#chatToolsDrawer .chat-aux summary{color:#e4d3b9!important;font-size:12px;line-height:1.6;padding:13px 11px!important;cursor:pointer}
+#chatToolsDrawer .mind-panel{background:linear-gradient(145deg,#d9b77a09,#ffffff02)!important;border:0!important;border-top:1px solid #d5b17d17!important;border-radius:0 0 15px 15px!important;padding:14px 11px!important;box-shadow:none!important}
+#chatToolsDrawer .mind-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#chatToolsDrawer .mind-head .eyebrow{font-size:8px;letter-spacing:.12em;color:#a9977b}
+#chatToolsDrawer .mind-heading .panel-title{color:#f0dfc7;font-size:17px}
+#chatToolsDrawer .live-dot{background:#d8bc8c;box-shadow:0 0 9px #d8bc8c77}
+#chatToolsDrawer .mind-live{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid #d9b77a20;border-radius:14px;background:linear-gradient(120deg,#c5a36e16,#ffffff03)}
+#chatToolsDrawer .heart-pulse{color:#d7b782;flex:none}
+#chatToolsDrawer .heart-pulse svg{stroke:#d7b782!important}
+#chatToolsDrawer .mind-vitals{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:3px 10px;text-align:right}
+#chatToolsDrawer .mind-bpm{font-size:24px;letter-spacing:0;color:#f2d9b0;grid-column:1/-1;font-weight:500}
+#chatToolsDrawer .mind-clock{font-size:10px;color:#c7b9a4;letter-spacing:0}
+#chatToolsDrawer .mind-date{font-size:9px;color:#a29481;letter-spacing:0}
+#chatToolsDrawer .mind-overview{background:#ffffff05!important;border:1px solid #d9b77a17!important;padding:11px 10px!important;margin:12px 0!important;border-radius:13px!important}
+#chatToolsDrawer .mind-overview-mark{background:#c5a36e14;color:#e4c79c;border:1px solid #d9b77a26;border-radius:10px;width:34px;height:34px}
+#chatToolsDrawer .mind-overview-title{color:#ebdfcd;font-size:13px}
+#chatToolsDrawer .mind-overview-sub{color:#aa9d8c;font-size:10px;line-height:1.55}
+#chatToolsDrawer .mind-grid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#chatToolsDrawer .mind-cell{background:linear-gradient(145deg,#ffffff07,#ffffff02)!important;border:1px solid #dbc29e14!important;border-radius:12px!important;padding:10px!important;min-width:0}
+#chatToolsDrawer .mind-cell-top{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-bottom:8px}
+#chatToolsDrawer .mind-cell .mind-name{font-size:11px;color:#c8bba8;line-height:1.3;letter-spacing:0}
+#chatToolsDrawer .mind-cell .mind-value{font-size:19px;color:#ecd4ad;line-height:1.1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#chatToolsDrawer .mind-cell .mind-value span{font-size:9px!important;color:#9b8e7d!important}
+#chatToolsDrawer .mind-bar{height:3px;background:#ffffff0c;border-radius:5px}
+#chatToolsDrawer .mind-bar i{background:linear-gradient(90deg,#8e7047,#e4c99c);box-shadow:0 0 8px #d8b77e33;border-radius:5px}
+#chatToolsDrawer .mind-note{color:#aa9f90;font-size:10px;line-height:1.8;border-color:#d9b77a15}
+#chatToolsDrawer .chat-aux .panel,#chatToolsDrawer .entry,#chatToolsDrawer .memory-card{background:#ffffff04!important;border-color:var(--glass-line)!important;box-shadow:none!important}
+#chatToolsDrawer .small-action,#chatToolsDrawer .text-button{color:#d8bd93!important}
+@media(prefers-reduced-motion:reduce){#chatToolsDrawer .drawer-panel,#chatToolsDrawer .mind-bar i{transition:none!important}}
+
 </style>
-<meta name="app-build" content="v46-aurel">
+<meta name="app-build" content="v47-aurel-glass">
 <meta name="referrer" content="no-referrer"></head>
 <body>
 <div id="coupleSplash" aria-label="开屏动画">
@@ -1163,7 +1209,7 @@ body.chat-immersive #view-chat .chat-messages>.chat-bubble.assistant{background:
   <section class="view" id="view-chat">
    
    <div class="chat-shell">
-    <div class="chat-head"><button class="chat-back" type="button" data-go="home" aria-label="返回小屋" title="返回小屋"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="contact-summary" id="contactProfileBtn" aria-label="编辑联系人资料"><span class="contact-avatar" id="contactAvatar">GSY</span><span class="contact-copy"><span class="chat-head-title" id="contactDisplayName">顾时夜</span><span class="chat-release">V46</span><span class="chat-head-sub" id="chatModelLabel">API 尚未配置</span><span class="contact-signature" id="contactSignature">不必担心，交给我。</span></span></button><div class="chat-actions"><span class="chat-release" title="通讯界面版本">V45</span><button class="chat-action" id="togetherListenBtn">♫ 一起听</button><button class="chat-action" id="newChatBtn" type="button" aria-label="新对话" title="新对话">＋</button><button class="chat-drawer-trigger" id="chatDrawerBtn" type="button" aria-label="聊天详情与工具" title="聊天详情与工具"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button></div></div>
+    <div class="chat-head"><button class="chat-back" type="button" data-go="home" aria-label="返回小屋" title="返回小屋"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="contact-summary" id="contactProfileBtn" aria-label="编辑联系人资料"><span class="contact-avatar" id="contactAvatar">GSY</span><span class="contact-copy"><span class="chat-head-title" id="contactDisplayName">顾时夜</span><span class="chat-release">V47</span><span class="chat-head-sub" id="chatModelLabel">API 尚未配置</span><span class="contact-signature" id="contactSignature">不必担心，交给我。</span></span></button><div class="chat-actions"><span class="chat-release" title="通讯界面版本">V45</span><button class="chat-action" id="togetherListenBtn">♫ 一起听</button><button class="chat-action" id="newChatBtn" type="button" aria-label="新对话" title="新对话">＋</button><button class="chat-drawer-trigger" id="chatDrawerBtn" type="button" aria-label="聊天详情与工具" title="聊天详情与工具"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></button></div></div>
     <div class="chat-messages" id="chatMessages"><div class="chat-empty">把这里当作可以随时回来的地方。<br>配置接口后，就能开始聊天。</div></div>
     <div class="chat-bottom"><div id="chatImagePreview" class="chat-image-preview"></div>
 <form class="chat-composer" id="chatComposerForm" autocomplete="off"><input type="file" id="chatImageInput" accept="image/*" multiple hidden><input type="file" id="chatCameraInput" accept="image/*" capture="environment" hidden><textarea class="chat-input" id="chatInput" rows="1" placeholder="说点什么……"></textarea><button type="submit" class="chat-send" id="chatSend" aria-label="发送消息" title="发送消息">发送</button></form>
@@ -1180,7 +1226,7 @@ body.chat-immersive #view-chat .chat-messages>.chat-bubble.assistant{background:
 <div id="chatToolsDrawer" aria-hidden="true">
  <div class="drawer-scrim" id="chatDrawerScrim"></div>
  <aside class="drawer-panel" role="dialog" aria-label="通讯工具侧边栏">
-  <div class="drawer-head"><div class="drawer-title">OUR PRIVATE SPACE · TOOL DRAWER</div><button class="drawer-close" id="chatDrawerClose" aria-label="关闭工具栏">×</button></div>
+  <div class="drawer-head"><div class="drawer-title">我们的私人空间<small>PRIVATE SPACE · AUREL</small></div><button class="drawer-close" id="chatDrawerClose" aria-label="关闭工具栏">×</button></div>
   <div class="drawer-chat-shortcuts"><button type="button" data-chat-shortcut="new">新对话</button><button type="button" data-chat-shortcut="music">一起听</button></div><div class="drawer-nav"><button data-drawer-tab="home">小屋</button><button data-drawer-tab="diary">日记</button><button data-drawer-tab="mood">心情</button><button data-drawer-tab="album">相册</button><button data-drawer-tab="decor">布置</button><button id="drawerProfileBtn">联系人资料</button><button id="drawerApiBtn">API 接口设置</button></div><div class="mind-note" style="margin:0 2px 10px">聊天全屏显示记录。向右滑打开工具侧栏，向左滑关闭；共享心情面板双方可读，并在每轮聊天中同步给他。</div>
      <div class="chat-aux"><details class="mind-details" open><summary>实时心跳与心情 · 双方可见</summary>   <section class="mind-panel" id="liveMindPanel"><div class="mind-head"><div><div class="eyebrow">LIVE HEARTBEAT · INNER WEATHER</div><div class="mind-heading"><div class="panel-title">实时心情</div><span class="live-dot" aria-hidden="true"></span></div></div><div class="mind-live"><span class="heart-pulse" aria-label="模拟心跳"><svg viewBox="0 0 24 24"><path d="M12 20.2S3.3 14.8 3.3 8.9a4.5 4.5 0 0 1 8.7-1.6 4.5 4.5 0 0 1 8.7 1.6c0 5.9-8.7 11.3-8.7 11.3Z"/><path class="heartbeat-line" d="M2 12h5l2-4 3.1 8 2.2-5 1.2 1H22"/></svg></span><div class="mind-vitals"><div class="mind-bpm" id="mindBpm">72 BPM</div><div class="mind-clock" id="mindClock">--:--:--</div><div class="mind-date" id="mindDate">----</div></div></div></div><div class="mind-overview"><div class="mind-overview-mark" id="mindMoodMark">✦</div><div class="mind-overview-copy"><div class="mind-overview-title" id="mindOverviewTitle">正在读取状态</div><div class="mind-overview-sub" id="mindOverviewSub">状态根据互动与离开时间缓慢变化</div></div></div><div class="mind-grid" id="mindGrid"></div><div class="mind-note" id="mindNote">心跳频率为独立模拟指标；时钟显示当前真实时间。后台暂停时，回来后会按离开间隔补算状态。</div></section></details></div>
    <div class="chat-aux"><details><summary>聊天工具 · 日记 / 心情 / 保存记忆</summary><div class="chat-tools"><button class="text-button" id="saveChatDiary">把当前聊天整理成日记</button><button class="text-button" id="recordChatMood">记录今天的心情</button><button class="text-button" id="saveChatMemory">保存为记忆</button></div></details>
