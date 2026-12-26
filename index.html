@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101117">
-<meta name="gyw-version" content="54">
+<meta name="gyw-version" content="55">
 <meta name="color-scheme" content="dark">
 <title>顾夜雯声小家 · A Place for Us</title>
 <style>
@@ -1306,6 +1306,12 @@ body:not(.chat-immersive) .bottom-nav{width:calc(100% - 20px)!important;max-widt
 #coupleSplash .splash-moon-disc svg stop:last-child{stop-color:#aabce6!important}
 #view-home .moon-couple-center{overflow-wrap:anywhere}
 #view-home .moon-tile{white-space:normal;text-align:center}
+
+/* V55 optical starlight */
+.galaxy-surface{background:linear-gradient(145deg,#0c1223,#050911)!important;border-color:#c6d5ff26!important}
+.galaxy-map-frame{background:#050812!important;border-color:#b9c9f52b!important}
+.memory-star-orb,.memory-detail-star{background:radial-gradient(circle,#fff 0 7%,#e7efff 9%,#c6d8ff99 17%,#a5baff28 34%,transparent 70%)!important;box-shadow:none!important}
+.galaxy-map-controls{background:#111829b8!important;border-color:#bdceff30!important}
 </style>
 <meta name="app-build" content="v50-lunar-glass">
 <meta name="referrer" content="no-referrer"></head>
@@ -1986,19 +1992,24 @@ body:not(.chat-immersive) .bottom-nav{width:calc(100% - 20px)!important;max-widt
   ctx.restore();
 }
 
+ // V55: cached optical point-spread sprites, independent scintillation.
+ const galaxyLightSprites=new Map();
+ function galaxyLightSprite(color,bright){
+ const key=color+'|'+bright;if(galaxyLightSprites.has(key))return galaxyLightSprites.get(key);
+ const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d'),r=48;
+ const halo=g.createRadialGradient(r,r,0,r,r,r);halo.addColorStop(0,'#ffffff');halo.addColorStop(.055,'#ffffff');halo.addColorStop(.10,color+'ed');halo.addColorStop(.17,color+'65');halo.addColorStop(.30,color+'19');halo.addColorStop(.58,color+'06');halo.addColorStop(1,color+'00');g.fillStyle=halo;g.fillRect(0,0,96,96);
+ if(bright){for(const angle of [0,Math.PI/2]){g.save();g.translate(r,r);g.rotate(angle);const ray=g.createLinearGradient(-43,0,43,0);ray.addColorStop(0,color+'00');ray.addColorStop(.34,color+'16');ray.addColorStop(.5,'#ffffffcf');ray.addColorStop(.66,color+'16');ray.addColorStop(1,color+'00');g.fillStyle=ray;g.beginPath();g.moveTo(-43,0);g.quadraticCurveTo(0,-2.4,43,0);g.quadraticCurveTo(0,2.4,-43,0);g.fill();g.restore()}}
+ galaxyLightSprites.set(key,c);return c;
+ }
  function drawGalaxySpark(ctx,x,y,r,color,alpha,flare=false,selected=false){
- ctx.save();ctx.globalAlpha=alpha;
- if(r>1.05){ctx.shadowColor=color;ctx.shadowBlur=flare?10:3.2}
- ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,Math.max(.62,r*.84),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
- if(flare){ctx.globalAlpha=alpha*.76;ctx.strokeStyle=color;ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(x-r*2.7,y);ctx.lineTo(x+r*2.7,y);ctx.moveTo(x,y-r*2.7);ctx.lineTo(x,y+r*2.7);ctx.stroke()}
- if(selected){ctx.globalAlpha=.96;ctx.strokeStyle='#e8d6a7';ctx.lineWidth=1.1;ctx.beginPath();ctx.arc(x,y,r+5,0,Math.PI*2);ctx.stroke()}
- ctx.restore()
-}
+ const size=Math.max(3.4,r*(flare?16:9.4));ctx.globalAlpha=Math.min(1,Math.max(0,alpha));ctx.drawImage(galaxyLightSprite(color,flare),x-size/2,y-size/2,size,size);ctx.globalAlpha=1;
+ if(selected){ctx.strokeStyle='#e4edff';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,Math.max(6,r+5),0,Math.PI*2);ctx.stroke()}
+ }
  function drawMemoryGalaxy(){
- const canvas=$('#memoryGalaxyCanvas');if(!canvas)return;const box=canvas.getBoundingClientRect(),w=Math.max(1,Math.round(box.width)),h=Math.max(1,Math.round(box.height));if(box.width<2){requestAnimationFrame(drawMemoryGalaxy);return}const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
- const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#07101a');bg.addColorStop(.48,'#080d16');bg.addColorStop(1,'#05090f');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);drawGalaxyNebula(ctx,w,h);
+ const canvas=$('#memoryGalaxyCanvas');if(!canvas)return;const box=canvas.getBoundingClientRect(),w=Math.max(1,Math.round(box.width)),h=Math.max(1,Math.round(box.height));if(box.width<2)return;const dpr=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#050812');bg.addColorStop(.48,'#070b16');bg.addColorStop(1,'#03050c');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);ctx.save();ctx.globalAlpha=.32;drawGalaxyNebula(ctx,w,h);ctx.restore();
  const now=performance.now()/1000,rand=galaxyRand(20261126+w*17+h*31);for(let i=0;i<Math.round(w*h/560);i++){let x=rand()*w,y=rand()*h,depth=rand(),r=depth>.985?1.25:depth>.86?.82:.35+rand()*.28,baseAlpha=.12+rand()*.34,color=rand()>.8?'#b7cce0':'#dce7f1',phase=rand()*Math.PI*2,speed=.35+rand()*.65;x=(w*.5+(x-w*.5)*galaxyZoom+galaxyPanX*(.12+depth*.22)+w)%w;y=(h*.5+(y-h*.5)*galaxyZoom+galaxyPanY*(.12+depth*.22)+h)%h;const alpha=baseAlpha*(.82+.18*Math.sin(now*speed+phase));drawGalaxySpark(ctx,x,y,r,color,alpha,depth>.9995,false)}
- const points=galaxyVisibleItems.map(m=>{const p=galaxyPointFor(m),imp=Math.max(0,Math.min(1,Number(m.importance)||0)),fav=!!m.favorite,cat=galaxyHash(String(m.category||'general'));const palette=cat<.2?'#c7d9e9':cat<.4?'#bdcce0':cat<.6?'#d0c9dd':cat<.8?'#b9d1cc':'#d9cba9';const radius=.90+imp*.58+(fav?.82:0);return{m,x:((w*.5+(p.x*w-w*.5)*galaxyZoom+galaxyPanX)%w+w)%w,y:((h*.5+(p.y*h-h*.5)*galaxyZoom+galaxyPanY)%h+h)%h,r:radius,color:palette,alpha:(.50+imp*.18+(fav?.25:0))*(.9+.1*Math.sin(now*(.45+galaxyHash(String(m.id))*.9)+galaxyHash(String(m.id)+'phase')*6.28)),flare:fav}});
+ const points=galaxyVisibleItems.map(m=>{const p=galaxyPointFor(m),imp=Math.max(0,Math.min(1,Number(m.importance)||0)),fav=!!m.favorite,cat=galaxyHash(String(m.category||'general'));const palette=cat<.2?'#c7d9e9':cat<.4?'#bdcce0':cat<.6?'#d0c9dd':cat<.8?'#b9d1cc':'#d9cba9';const seed=galaxyHash(String(m.id)+'light'),radius=.42+Math.pow(seed,3)*.85+imp*.38+(fav?.58:0),phase=galaxyHash(String(m.id)+'phase')*Math.PI*2,twinkle=window.matchMedia('(prefers-reduced-motion: reduce)').matches?1:(.30+.70*Math.pow(.5+.5*Math.sin(now*(.8+seed*2.1)+phase),1.8));return{m,x:((w*.5+(p.x*w-w*.5)*galaxyZoom+galaxyPanX)%w+w)%w,y:((h*.5+(p.y*h-h*.5)*galaxyZoom+galaxyPanY)%h+h)%h,r:radius,color:palette,alpha:Math.min(1,(.37+imp*.33+seed*.32+(fav?.23:0))*twinkle),flare:fav||seed>.987}});
  galaxyHitTargets=[];for(const p of points){const selected=galaxySelectedIds.has(String(p.m.id));drawGalaxySpark(ctx,p.x,p.y,p.r,p.color,p.alpha,p.flare,selected);galaxyHitTargets.push({...p,hit:Math.max(8,p.r+5)})}
  // One visible, fine meteor; no repeated giant flares or diffuse light pollution.
  const meteorPhase=now%9.8;if(meteorPhase<1.45){const t=meteorPhase/1.45,mx=w*(.12+.76*t),my=h*(.11+.50*t),tail=78,alpha=Math.sin(Math.PI*t)*.9;ctx.save();ctx.globalAlpha=alpha;const mg=ctx.createLinearGradient(mx-tail,my-tail*.5,mx,my);mg.addColorStop(0,'rgba(205,224,245,0)');mg.addColorStop(.72,'rgba(205,224,245,.18)');mg.addColorStop(1,'rgba(241,247,255,.92)');ctx.strokeStyle=mg;ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(mx-tail,my-tail*.5);ctx.lineTo(mx,my);ctx.stroke();ctx.fillStyle='#f1f7ff';ctx.shadowColor='#c9def3';ctx.shadowBlur=5;ctx.beginPath();ctx.arc(mx,my,1.25,0,Math.PI*2);ctx.fill();ctx.restore()}
@@ -2022,7 +2033,7 @@ function nearestGalaxyStar(x,y){let hit=null,best=Infinity;for(const p of galaxy
  canvasWheel();
  function canvasWheel(){const canvas=$('#memoryGalaxyCanvas');if(!canvas)return;canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(galaxyZoom+(e.deltaY<0?.12:-.12))},{passive:false})}
 }
- function galaxyAnimationLoop(ts){if(ts-galaxyLastFrame>48){galaxyLastFrame=ts;const canvas=$('#memoryGalaxyCanvas');if(canvas&&canvas.offsetParent!==null&&!document.hidden)drawMemoryGalaxy()}galaxyAnimationFrame=requestAnimationFrame(galaxyAnimationLoop)}
+ function galaxyAnimationLoop(ts){if(ts-galaxyLastFrame>40){galaxyLastFrame=ts;const canvas=$('#memoryGalaxyCanvas');if(canvas&&canvas.offsetParent!==null&&!document.hidden)drawMemoryGalaxy()}galaxyAnimationFrame=requestAnimationFrame(galaxyAnimationLoop)}
  if(!galaxyAnimationFrame)galaxyAnimationFrame=requestAnimationFrame(galaxyAnimationLoop);
  function renderMemoryGalaxy(){const canvas=$('#memoryGalaxyCanvas');if(!canvas)return;const q=($('#memorySearch')?.value||'').trim().toLowerCase(),sort=$('#memorySort')?.value||galaxySort;galaxyQuery=q;galaxySort=sort;const cats=['全部',...new Set(memories.map(m=>String(m.category||'GENERAL')).filter(Boolean))];$('#memoryCategoryFilters').innerHTML=cats.map(c=>`<button type="button" class="${c===galaxyCategory?'active':''}" data-galaxy-category="${escapeHTML(c)}">${escapeHTML(c)}</button>`).join('');$$('[data-galaxy-category]').forEach(b=>b.onclick=()=>{galaxyCategory=b.dataset.galaxyCategory;renderMemoryGalaxy()});let arr=[...memories].filter(m=>(galaxyCategory==='全部'||String(m.category||'GENERAL')===galaxyCategory)&&(!q||[m.title,m.content,m.category,(Array.isArray(m.tags)?m.tags:[]).join(' ')].join(' ').toLowerCase().includes(q)));if(sort==='oldest')arr.sort((a,b)=>(a.created||0)-(b.created||0));else if(sort==='importance')arr.sort((a,b)=>(Number(b.importance)||0)-(Number(a.importance)||0)||(b.created||0)-(a.created||0));else if(sort==='favorites')arr.sort((a,b)=>(Number(!!b.favorite)-Number(!!a.favorite))||(b.created||0)-(a.created||0));else arr.sort((a,b)=>(b.updated||b.created||0)-(a.updated||a.created||0));galaxyVisibleItems=arr;$('#galaxyMemoryCount').textContent=memories.length;$('#galaxyMemoryCaption').textContent=memories.length?`已经收下 ${memories.length} 段记忆。每颗星都在银河中有自己的位置。`:'从第一颗星开始，慢慢收集属于我们的宇宙。';$('#memoryFilterCount').textContent=`${arr.length} / ${memories.length} STARS`;$('#galaxyCategoryLabel').textContent=galaxyCategory.toUpperCase();$('#memoryGalaxyEmpty').hidden=arr.length>0;$('#toggleGalaxySelection').textContent=galaxySelectionMode?'退出选择':'选择星星';bindGalaxyCanvas();bindGalaxyZoomControls();requestAnimationFrame(drawMemoryGalaxy);if(!galaxyResizeObserver&&window.ResizeObserver){galaxyResizeObserver=new ResizeObserver(()=>drawMemoryGalaxy());galaxyResizeObserver.observe(canvas)}else if(!window.ResizeObserver&&!window.__galaxyResizeBound){window.__galaxyResizeBound=true;window.addEventListener('resize',drawMemoryGalaxy)}}
  function openMemoryDetail(id){const item=memories.find(m=>String(m.id)===String(id));if(!item)return;openModal('一颗记忆星',`<div class="memory-detail-star"></div><div class="eyebrow" style="text-align:center">${escapeHTML(item.category||'GENERAL MEMORY')} · ${formatTime(item.created||Date.now())}</div><div class="panel-title" style="text-align:center;margin:9px 0">${escapeHTML(item.title||'未命名记忆')}</div><div class="memory-detail-content">${escapeHTML(item.content||'')}</div><div class="diary-tags">${(item.tags||[]).map(t=>`<span>${escapeHTML(t)}</span>`).join('')}</div><div class="memory-detail-actions"><button class="secondary-button" id="detailMemoryFav">${item.favorite?'取消星标':'加入星标'}</button><button class="secondary-button" id="detailMemoryEdit">编辑</button><button class="primary-button" id="detailMemoryClose">关闭</button></div>`);$('#detailMemoryFav').onclick=()=>{item.favorite=!item.favorite;store.set('memories',memories);closeModal();renderMemoryArchive();renderMemoryGalaxy()};$('#detailMemoryEdit').onclick=()=>{closeModal();memoryModal(item)};$('#detailMemoryClose').onclick=closeModal}
