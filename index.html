@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101117">
-<meta name="gyw-version" content="58">
+<meta name="gyw-version" content="59">
 <meta name="color-scheme" content="dark">
 <title>顾夜雯声小家 · A Place for Us</title>
 <style>
@@ -1431,6 +1431,35 @@ body:not(.chat-immersive) .brand-mark{border:3px double #ebcf97!important;box-sh
 body:not(.chat-immersive) .bottom-nav{border:3px double #e9c98ca8!important;background:linear-gradient(145deg,#3e557fe8,#192b50f5)!important}
 body:not(.chat-immersive) .nav-item.active{color:#ffe7b3!important}
 @media(prefers-reduced-motion:reduce){body.chat-immersive #view-chat .chat-messages:before{animation:none!important}.v58-card{transition:none}}
+
+
+/* V59 — Jasmine & golden filigree: home shortcuts and listening entrance only */
+:root{--v59-jasmine:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20130%2090%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff8d8%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23b68c54%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f8e6ba%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22p%22%3E%3Cstop%20stop-color%3D%22%23fffef8%22%2F%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%23f3f4ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23bfcde9%22%2F%3E%3C%2FradialGradient%3E%3Cg%20id%3D%22f%22%20fill%3D%22url(%23p)%22%20stroke%3D%22%23e5d8b5%22%20stroke-width%3D%22.65%22%3E%3Cpath%20d%3D%22M0%200Q-15%20-7%20-12%20-18Q-5%20-23%200%20-8Q2%20-26%2012%20-19Q20%20-11%206%20-2Q25%20-7%2025%204Q22%2015%207%207Q18%2022%207%2025Q-3%2024%20-4%209Q-15%2024%20-22%2014Q-25%205%20-9%201Q-25%20-2%20-21%20-12Q-14%20-19%200%200Z%22%2F%3E%3Ccircle%20r%3D%223.3%22%20fill%3D%22%23e9c887%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%221.2%22%3E%3Cpath%20d%3D%22M129%2088Q74%2079%2034%2024M128%2088Q104%2052%20111%2011M103%2080Q68%2057%2038%2066M118%2088Q83%2088%2061%2083%22%2F%3E%3Cpath%20d%3D%22M4%2086Q48%2084%2070%2072Q91%2061%20125%2063%22%20stroke-dasharray%3D%221%204%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%222.4%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%239cb4ce%22%20stroke%3D%22%23e3cb9b%22%20stroke-width%3D%22.65%22%3E%3Cpath%20d%3D%22M74%2064Q50%2045%2048%2036Q72%2040%2074%2064M93%2076Q70%2077%2063%2067Q83%2062%2093%2076M109%2051Q96%2032%2099%2023Q115%2035%20109%2051M58%2049Q39%2047%2029%2037Q49%2034%2058%2049%22%2F%3E%3C%2Fg%3E%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(35%2024)%20scale(.7)%22%2F%3E%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(110%2017)%20scale(.57)%22%2F%3E%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(40%2065)%20scale(.43)%22%2F%3E%3Cuse%20href%3D%22%23f%22%20transform%3D%22translate(80%2058)%20scale(.46)%22%2F%3E%3Cg%20fill%3D%22%23fff7d9%22%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2258%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2218%22%20r%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M61%209l2%205%205%202-5%202-2%205-2-5-5-2%205-2Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+#view-home .moon-launcher{position:relative;border:1px solid #e8cd96a0!important;border-radius:23px!important;background:var(--v59-jasmine) right bottom/90px auto no-repeat,var(--v58-corner) left top/95px no-repeat,linear-gradient(145deg,#344e7c,#172a50)!important;box-shadow:0 0 0 3px #ddbd7822,inset 0 0 0 3px #e9c98c20,0 12px 24px #09162f66!important;padding:25px 10px 17px!important;gap:18px 8px!important}
+#view-home .moon-tile{gap:9px!important;color:#f4e8d1!important;text-shadow:0 1px 4px #0b173b;position:relative}
+#view-home .moon-tile-icon{width:100%!important;max-width:90px!important;height:60px!important;border:3px double #efd49f!important;border-radius:17px!important;background:var(--v59-jasmine) right bottom/34px auto no-repeat,radial-gradient(ellipse at 24% 0,#d6e3ff66,transparent 60%),linear-gradient(145deg,#607ba9,#203760 80%)!important;box-shadow:inset 0 0 0 2px #fff0c224,inset 0 -6px 13px #d2dfff18,0 4px 12px #07152f66!important;transition:transform .18s,filter .18s}
+#view-home .moon-tile-icon:before{color:#ffedc3!important;text-shadow:0 0 9px #ffe4a2!important;content:"✦"!important;font-size:14px;top:-11px}
+#view-home .moon-tile-icon:after{background:linear-gradient(90deg,transparent,#f3d69d,transparent)!important;height:1px!important;left:15%;right:15%;bottom:4px}
+#view-home .moon-tile-icon .icon{color:#fff5df!important;filter:drop-shadow(0 0 5px #e3d2af80)!important;stroke-width:1.45}
+#view-home .moon-tile:active .moon-tile-icon{transform:scale(.95);filter:brightness(1.17)}
+#view-home .moon-recent{background:var(--v58-corner) left top/76px no-repeat,var(--v59-jasmine) right bottom/79px no-repeat,linear-gradient(145deg,#3d5682,#1b3159)!important}
+#view-home .moon-recent .panel-head{padding-left:8px}
+#view-home .moon-recent-avatar{border:3px double #f1d6a1!important;box-shadow:0 0 0 2px #efd39b33,0 0 12px #d7e4ff55!important}
+#view-home .moon-recent .text-button{border-color:#e5c98f80!important;color:#f5e5c6!important}
+#view-home .stats{gap:9px}
+#view-home .stats .stat{position:relative;min-width:0;border:1px solid #e9cc9699!important;background:var(--v59-jasmine) right bottom/37px no-repeat,linear-gradient(145deg,#425b87,#203456)!important;box-shadow:inset 0 0 0 2px #e9cb9522,0 6px 14px #07152b55!important}
+#view-home .stats .stat-number{color:#f7e6c6!important;text-shadow:0 0 10px #d9c08c55}
+#view-home .stats .stat-label{color:#dbe5ff!important}
+#view-home .together-home-card{display:grid!important;grid-template-columns:56px minmax(0,1fr);gap:9px 15px!important;padding:22px 16px 16px!important;border:3px double #eacb91!important;border-radius:22px!important;background:var(--v58-corner) left top/95px no-repeat,var(--v59-jasmine) right bottom/108px auto no-repeat,radial-gradient(ellipse at 10% 20%,#7794bf70,transparent 60%),linear-gradient(135deg,#375580,#172b50)!important;box-shadow:0 0 0 3px #e8c88f25,inset 0 0 0 3px #e8c88f20,0 10px 26px #08142f66!important}
+#view-home .together-home-orbit{position:relative;align-self:center;width:52px;height:52px;border:3px double #f1d8a6!important;background:radial-gradient(circle at 30% 20%,#7b94c3,#223961 75%)!important;color:#fff0cd!important;box-shadow:0 0 0 4px #e8cc9c25,0 0 20px #b3c8f050!important;font-family:Georgia,serif}
+#view-home .together-home-orbit:after{content:"✦";position:absolute;right:-7px;top:-10px;color:#ffe7aa;font-size:15px;text-shadow:0 0 8px #ffe6aa;pointer-events:none}
+#view-home .together-home-copy .eyebrow{color:#e9cc96!important;letter-spacing:.15em}
+#view-home .together-home-copy h2{color:#fff0d2!important;font-family:"Songti SC","STSong",Georgia,serif!important;text-shadow:0 0 12px #ddc69b55}
+#view-home .together-home-copy p{color:#dce6fb!important}
+#view-home .together-home-open{grid-column:2;justify-self:start;color:#fff2d0!important;border:1px solid #edcf94!important;background:linear-gradient(145deg,#657da7,#304b77)!important;box-shadow:inset 0 0 0 2px #f8ddab22,0 3px 9px #0b1a3555!important;border-radius:12px!important;min-height:36px;z-index:1}
+#view-home .together-home-open span{color:#f5dba8!important}
+@media(max-width:350px){#view-home .moon-launcher{padding-inline:6px!important;gap:16px 5px!important}#view-home .moon-tile-icon{height:52px!important}#view-home .moon-tile{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#view-home .moon-tile-icon{transition:none}}
 
 </style>
 <meta name="app-build" content="v50-lunar-glass">
